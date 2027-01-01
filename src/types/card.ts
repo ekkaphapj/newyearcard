@@ -3,6 +3,8 @@ export type YearFormat = '2027' | '2570' | '๒๕๗๐';
 export type BubbleSizeOption = 'giga' | 'mega';
 
 export type ThemeId =
+  | 'royal-thai-crimson-salute'
+  | 'royal-thai-navy-salute'
   | 'formal-navy-salute'
   | 'formal-crimson-standing'
   | 'formal-ivory-salute'

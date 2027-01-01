@@ -168,6 +168,179 @@ function buildAltText(content: NormalizedCardContent): string {
 }
 
 /**
+ * Royal Thai Gold Calligraphy Themes (Top 3D Gold Thai Calligraphy + Officer Saluting on Lower-Right + Editable Blessing on Lower-Left)
+ */
+function buildRoyalThaiCalligraphySaluteBubble(
+  themeId: 'royal-thai-crimson-salute' | 'royal-thai-navy-salute',
+  content: NormalizedCardContent,
+): FlexBubble {
+  const { palette } = getThemeDefinition(themeId);
+
+  // Since top artwork already renders grand gold calligraphy "สวัสดีปีใหม่ ๒๕๗๐",
+  // show the personalized recipient line prominently, or "ส่งความสุข" (or custom title if edited)
+  const isDefaultTitle = /^สวัสดีปีใหม่\s*(๒๕๗๐|2570|2027)?$/.test(content.cardTitle.trim());
+  const leftHeading = content.recipientLine
+    ? content.recipientLine
+    : isDefaultTitle
+      ? 'ส่งความสุข'
+      : content.cardTitle;
+
+  const topGroup: FlexComponent[] = [
+    {
+      type: 'text',
+      text: leftHeading,
+      size: content.recipientLine ? 'sm' : 'lg',
+      weight: 'bold',
+      color: palette.accentGold,
+      align: 'center',
+      wrap: true,
+    },
+    {
+      type: 'text',
+      text: '──── ✦ ────',
+      size: 'xxs',
+      color: palette.accentGoldSoft,
+      align: 'center',
+      margin: 'xs',
+    },
+  ];
+
+  const middleGroup: FlexComponent[] = [
+    {
+      type: 'text',
+      text: content.message,
+      size: 'xs',
+      color: palette.textSecondary,
+      align: 'center',
+      wrap: true,
+      lineSpacing: '6px',
+    },
+  ];
+
+  const sigGroup: FlexComponent[] = [];
+  if (content.closingText || content.senderName) {
+    sigGroup.push({
+      type: 'text',
+      text: '──── ✦ ────',
+      size: 'xxs',
+      color: palette.accentGoldSoft,
+      align: 'center',
+    });
+  }
+  if (content.closingText) {
+    sigGroup.push({
+      type: 'text',
+      text: content.closingText,
+      size: 'xxs',
+      color: palette.textMuted,
+      align: 'center',
+      margin: 'xs',
+      wrap: true,
+    });
+  }
+  if (content.senderName) {
+    sigGroup.push({
+      type: 'text',
+      text: content.senderName,
+      size: 'xs',
+      weight: 'bold',
+      color: palette.textPrimary,
+      align: 'center',
+      margin: 'xs',
+      wrap: true,
+    });
+  }
+  if (content.senderTitle) {
+    sigGroup.push({
+      type: 'text',
+      text: content.senderTitle,
+      size: 'xxs',
+      color: palette.textMuted,
+      align: 'center',
+      margin: 'xs',
+      wrap: true,
+    });
+  }
+
+  const overlayChildren: FlexComponent[] = [
+    { type: 'box', layout: 'vertical', alignItems: 'center', contents: topGroup },
+    { type: 'box', layout: 'vertical', margin: 'sm', contents: middleGroup },
+  ];
+  if (sigGroup.length > 0) {
+    overlayChildren.push({
+      type: 'box',
+      layout: 'vertical',
+      alignItems: 'center',
+      margin: 'sm',
+      contents: sigGroup,
+    });
+  }
+
+  const btn = buildActionButton(content.actionButton, palette.buttonBg);
+  const footer: FlexBox | undefined = btn
+    ? {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: palette.surfaceSecondary,
+        paddingTop: '8px',
+        paddingBottom: '12px',
+        paddingStart: '18px',
+        paddingEnd: '18px',
+        contents: [btn],
+      }
+    : undefined;
+
+  if (!content.imageUrl) {
+    return {
+      type: 'bubble',
+      size: 'giga',
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: palette.surfacePrimary,
+        paddingAll: '22px',
+        contents: overlayChildren,
+      },
+      footer,
+    };
+  }
+
+  return {
+    type: 'bubble',
+    size: 'giga',
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      paddingAll: '0px',
+      backgroundColor: palette.surfacePrimary,
+      contents: [
+        {
+          type: 'image',
+          url: content.imageUrl,
+          size: 'full',
+          aspectRatio: '3:4',
+          aspectMode: 'cover',
+          backgroundColor: palette.surfacePrimary,
+        },
+        {
+          type: 'box',
+          layout: 'vertical',
+          position: 'absolute',
+          offsetTop: '34%',
+          offsetBottom: '8%',
+          offsetStart: '5%',
+          offsetEnd: '51%',
+          paddingAll: '4px',
+          justifyContent: 'space-between',
+          contents: overlayChildren,
+        },
+      ],
+    },
+    footer,
+  };
+}
+
+/**
  * Formal Elder Theme 1: Royal Midnight Navy & Champagne Gold (3:4 Saluting Seamless Overlay)
  */
 function buildFormalNavySaluteBubble(content: NormalizedCardContent): FlexBubble {
@@ -3728,6 +3901,12 @@ export function generateFlexMessage(
 
   let bubble: FlexBubble;
   switch (card.themeId) {
+    case 'royal-thai-crimson-salute':
+      bubble = buildRoyalThaiCalligraphySaluteBubble('royal-thai-crimson-salute', content);
+      break;
+    case 'royal-thai-navy-salute':
+      bubble = buildRoyalThaiCalligraphySaluteBubble('royal-thai-navy-salute', content);
+      break;
     case 'formal-navy-salute':
       bubble = buildFormalNavySaluteBubble(content);
       break;
@@ -3786,7 +3965,7 @@ export function generateFlexMessage(
       bubble = buildModernCelebrationBubble(content);
       break;
     default:
-      bubble = buildFormalNavySaluteBubble(content);
+      bubble = buildRoyalThaiCalligraphySaluteBubble('royal-thai-crimson-salute', content);
       break;
   }
 

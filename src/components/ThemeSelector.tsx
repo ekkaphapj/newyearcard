@@ -34,21 +34,24 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
         {CARD_THEMES.map((theme) => {
           const isSelected = theme.id === selectedThemeId;
           const isPortrait =
+            theme.id.startsWith('royal-thai-') ||
             theme.id.startsWith('formal-') ||
             theme.id.startsWith('portrait-') ||
             theme.id.startsWith('seamless-') ||
             theme.id.startsWith('theme-');
-          const badgeLabel = theme.id.startsWith('formal-')
-            ? 'ผู้ใหญ่ • เรียบหรู'
-            : theme.id === 'theme-police'
-              ? 'ธีมตำรวจ'
-              : theme.id === 'theme-golfer'
-                ? 'นักกอล์ฟ'
-                : theme.id === 'theme-adventurer'
-                  ? 'นักผจญภัย'
-                  : theme.id.startsWith('seamless-')
-                    ? 'ไร้รอยต่อ'
-                    : 'ภาพผู้ส่ง';
+          const badgeLabel = theme.id.startsWith('royal-thai-')
+            ? 'ลายไทยทองคำ'
+            : theme.id.startsWith('formal-')
+              ? 'ผู้ใหญ่ • เรียบหรู'
+              : theme.id === 'theme-police'
+                ? 'ธีมตำรวจ'
+                : theme.id === 'theme-golfer'
+                  ? 'นักกอล์ฟ'
+                  : theme.id === 'theme-adventurer'
+                    ? 'นักผจญภัย'
+                    : theme.id.startsWith('seamless-')
+                      ? 'ไร้รอยต่อ'
+                      : 'ภาพผู้ส่ง';
           return (
             <button
               key={theme.id}
