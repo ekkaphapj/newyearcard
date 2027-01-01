@@ -3,6 +3,10 @@ export type YearFormat = '2027' | '2570' | '๒๕๗๐';
 export type BubbleSizeOption = 'giga' | 'mega';
 
 export type ThemeId =
+  | 'formal-navy-salute'
+  | 'formal-crimson-standing'
+  | 'formal-ivory-salute'
+  | 'formal-emerald-hero'
   | 'theme-police'
   | 'theme-golfer'
   | 'theme-adventurer'

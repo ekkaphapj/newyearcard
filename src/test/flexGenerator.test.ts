@@ -51,8 +51,8 @@ describe('Greeting Templates & Defaults', () => {
 describe('LINE Flex Message Generator & Validator', () => {
   const prodOptions = { publicOrigin: 'https://newyear2027.pages.dev' };
 
-  it('generates valid, structurally distinct Flex JSON for all 15 themes including Police, Golfer, Adventurer & Seamless overlays', () => {
-    expect(CARD_THEMES).toHaveLength(15);
+  it('generates valid, structurally distinct Flex JSON for all 19 themes including 4 approved formal officer luxury cards', () => {
+    expect(CARD_THEMES).toHaveLength(19);
 
     const structuralFingerprints = new Set<string>();
 
@@ -92,7 +92,9 @@ describe('LINE Flex Message Generator & Validator', () => {
         headerLayout: msg.contents.header?.layout ?? null,
         bodyLayout: msg.contents.body?.layout ?? null,
         bodyChildTypes: msg.contents.body?.contents.map((c: FlexComponent) =>
-          c.type === 'box' ? `box:${c.layout}:${c.position ?? 'rel'}:${Boolean(c.borderWidth)}` : c.type,
+          c.type === 'box'
+            ? `box:${c.layout}:${c.position ?? 'rel'}:${c.offsetStart ?? ''}:${Boolean(c.borderWidth)}`
+            : c.type,
         ),
         bodyBg: msg.contents.body?.backgroundColor,
         heroRatio: msg.contents.hero?.type === 'image' ? msg.contents.hero.aspectRatio : null,
@@ -100,8 +102,8 @@ describe('LINE Flex Message Generator & Validator', () => {
       structuralFingerprints.add(fingerprint);
     }
 
-    // All 15 themes must have distinct layouts/structures
-    expect(structuralFingerprints.size).toBe(15);
+    // All 19 themes must have distinct layouts/structures
+    expect(structuralFingerprints.size).toBe(19);
   });
 
   it('handles very long multi-line Thai greeting text safely with wrap: true and valid altText', () => {

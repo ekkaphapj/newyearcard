@@ -69,7 +69,7 @@ export function createDefaultCardData(): GreetingCardData {
     customImageUrl: '',
     showRecipient: true,
     showSender: true,
-    themeId: 'theme-police',
+    themeId: 'formal-navy-salute',
     bubbleSize: 'giga',
     yearFormat: '๒๕๗๐',
     showActionButton: false,

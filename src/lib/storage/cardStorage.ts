@@ -2,11 +2,15 @@ import { createDefaultCardData } from '../../constants/defaults';
 import type { GreetingCardData, SavedCardRecord } from '../../types/card';
 
 export const STORAGE_KEYS = {
-  draft: 'ny2027_flex_card_draft_v6',
+  draft: 'ny2027_flex_card_draft_v7',
   savedCards: 'ny2027_flex_saved_cards_v1',
 } as const;
 
 const VALID_THEMES = new Set([
+  'formal-navy-salute',
+  'formal-crimson-standing',
+  'formal-ivory-salute',
+  'formal-emerald-hero',
   'theme-police',
   'theme-golfer',
   'theme-adventurer',

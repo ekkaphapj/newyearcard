@@ -168,6 +168,678 @@ function buildAltText(content: NormalizedCardContent): string {
 }
 
 /**
+ * Formal Elder Theme 1: Royal Midnight Navy & Champagne Gold (3:4 Saluting Seamless Overlay)
+ */
+function buildFormalNavySaluteBubble(content: NormalizedCardContent): FlexBubble {
+  const { palette } = getThemeDefinition('formal-navy-salute');
+
+  const topGroup: FlexComponent[] = [
+    {
+      type: 'text',
+      text: `✦  ${content.yearTag}`,
+      size: 'xxs',
+      weight: 'bold',
+      color: palette.accentGold,
+      wrap: true,
+    },
+    {
+      type: 'text',
+      text: content.cardTitle,
+      size: 'lg',
+      weight: 'bold',
+      color: palette.textPrimary,
+      margin: 'xs',
+      wrap: true,
+    },
+    {
+      type: 'box',
+      layout: 'vertical',
+      width: '42px',
+      height: '2px',
+      backgroundColor: palette.accentGold,
+      margin: 'sm',
+      contents: [{ type: 'filler' }],
+    },
+  ];
+
+  const middleGroup: FlexComponent[] = [];
+  if (content.recipientLine) {
+    middleGroup.push({
+      type: 'text',
+      text: content.recipientLine,
+      size: 'sm',
+      weight: 'bold',
+      color: palette.accentGold,
+      wrap: true,
+    });
+  }
+  middleGroup.push({
+    type: 'text',
+    text: content.message,
+    size: 'xs',
+    color: palette.textSecondary,
+    wrap: true,
+    lineSpacing: '7px',
+    margin: content.recipientLine ? 'xs' : 'none',
+  });
+
+  const sigGroup: FlexComponent[] = [];
+  if (content.closingText || content.senderName) {
+    sigGroup.push({ type: 'separator', color: palette.separatorColor, margin: 'sm' });
+  }
+  if (content.closingText) {
+    sigGroup.push({
+      type: 'text',
+      text: content.closingText,
+      size: 'xxs',
+      color: palette.textMuted,
+      margin: 'sm',
+      wrap: true,
+    });
+  }
+  if (content.senderName) {
+    sigGroup.push({
+      type: 'text',
+      text: content.senderName,
+      size: 'xs',
+      weight: 'bold',
+      color: palette.accentGold,
+      margin: content.closingText ? 'xs' : 'sm',
+      wrap: true,
+    });
+  }
+  if (content.senderTitle) {
+    sigGroup.push({
+      type: 'text',
+      text: content.senderTitle,
+      size: 'xxs',
+      color: palette.textMuted,
+      margin: 'xs',
+      wrap: true,
+    });
+  }
+
+  const overlayChildren: FlexComponent[] = [
+    { type: 'box', layout: 'vertical', contents: topGroup },
+    { type: 'box', layout: 'vertical', margin: 'md', contents: middleGroup },
+  ];
+  if (sigGroup.length > 0) {
+    overlayChildren.push({ type: 'box', layout: 'vertical', margin: 'md', contents: sigGroup });
+  }
+
+  const btn = buildActionButton(content.actionButton, palette.buttonBg);
+  const footer: FlexBox | undefined = btn
+    ? {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: palette.surfaceSecondary,
+        paddingTop: '8px',
+        paddingBottom: '12px',
+        paddingStart: '18px',
+        paddingEnd: '18px',
+        contents: [btn],
+      }
+    : undefined;
+
+  if (!content.imageUrl) {
+    return {
+      type: 'bubble',
+      size: 'giga',
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: palette.surfacePrimary,
+        paddingAll: '22px',
+        contents: overlayChildren,
+      },
+      footer,
+    };
+  }
+
+  return {
+    type: 'bubble',
+    size: 'giga',
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      paddingAll: '0px',
+      backgroundColor: palette.surfacePrimary,
+      contents: [
+        {
+          type: 'image',
+          url: content.imageUrl,
+          size: 'full',
+          aspectRatio: '3:4',
+          aspectMode: 'cover',
+          backgroundColor: palette.surfacePrimary,
+        },
+        {
+          type: 'box',
+          layout: 'vertical',
+          position: 'absolute',
+          offsetTop: '6%',
+          offsetBottom: '6%',
+          offsetStart: '50%',
+          offsetEnd: '6%',
+          paddingAll: '6px',
+          justifyContent: 'space-between',
+          contents: overlayChildren,
+        },
+      ],
+    },
+    footer,
+  };
+}
+
+/**
+ * Formal Elder Theme 2: Royal Thai Police Crimson-Maroon & Antique Gold (3:4 Standing Seamless Overlay)
+ */
+function buildFormalCrimsonStandingBubble(content: NormalizedCardContent): FlexBubble {
+  const { palette } = getThemeDefinition('formal-crimson-standing');
+
+  const topGroup: FlexComponent[] = [
+    {
+      type: 'text',
+      text: `❖  ${content.yearPrefix}`,
+      size: 'xxs',
+      weight: 'bold',
+      color: palette.accentGold,
+      wrap: true,
+    },
+    {
+      type: 'text',
+      text: content.cardTitle,
+      size: 'lg',
+      weight: 'bold',
+      color: palette.textPrimary,
+      margin: 'xs',
+      wrap: true,
+    },
+    {
+      type: 'box',
+      layout: 'vertical',
+      width: '44px',
+      height: '2px',
+      backgroundColor: palette.accentGold,
+      margin: 'sm',
+      contents: [{ type: 'filler' }],
+    },
+  ];
+
+  const middleGroup: FlexComponent[] = [];
+  if (content.recipientLine) {
+    middleGroup.push({
+      type: 'text',
+      text: content.recipientLine,
+      size: 'sm',
+      weight: 'bold',
+      color: palette.accentGold,
+      wrap: true,
+    });
+  }
+  middleGroup.push({
+    type: 'text',
+    text: content.message,
+    size: 'xs',
+    color: palette.textSecondary,
+    wrap: true,
+    lineSpacing: '7px',
+    margin: content.recipientLine ? 'xs' : 'none',
+  });
+
+  const sigGroup: FlexComponent[] = [];
+  if (content.closingText || content.senderName) {
+    sigGroup.push({ type: 'separator', color: palette.separatorColor, margin: 'sm' });
+  }
+  if (content.closingText) {
+    sigGroup.push({
+      type: 'text',
+      text: content.closingText,
+      size: 'xxs',
+      color: palette.textMuted,
+      margin: 'sm',
+      wrap: true,
+    });
+  }
+  if (content.senderName) {
+    sigGroup.push({
+      type: 'text',
+      text: content.senderName,
+      size: 'xs',
+      weight: 'bold',
+      color: palette.accentGold,
+      margin: content.closingText ? 'xs' : 'sm',
+      wrap: true,
+    });
+  }
+  if (content.senderTitle) {
+    sigGroup.push({
+      type: 'text',
+      text: content.senderTitle,
+      size: 'xxs',
+      color: palette.textMuted,
+      margin: 'xs',
+      wrap: true,
+    });
+  }
+
+  const overlayChildren: FlexComponent[] = [
+    { type: 'box', layout: 'vertical', contents: topGroup },
+    { type: 'box', layout: 'vertical', margin: 'md', contents: middleGroup },
+  ];
+  if (sigGroup.length > 0) {
+    overlayChildren.push({ type: 'box', layout: 'vertical', margin: 'md', contents: sigGroup });
+  }
+
+  const btn = buildActionButton(content.actionButton, palette.buttonBg);
+  const footer: FlexBox | undefined = btn
+    ? {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: palette.surfaceSecondary,
+        paddingTop: '8px',
+        paddingBottom: '12px',
+        paddingStart: '18px',
+        paddingEnd: '18px',
+        contents: [btn],
+      }
+    : undefined;
+
+  if (!content.imageUrl) {
+    return {
+      type: 'bubble',
+      size: 'giga',
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: palette.surfacePrimary,
+        paddingAll: '22px',
+        contents: overlayChildren,
+      },
+      footer,
+    };
+  }
+
+  return {
+    type: 'bubble',
+    size: 'giga',
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      paddingAll: '0px',
+      backgroundColor: palette.surfacePrimary,
+      contents: [
+        {
+          type: 'image',
+          url: content.imageUrl,
+          size: 'full',
+          aspectRatio: '3:4',
+          aspectMode: 'cover',
+          backgroundColor: palette.surfacePrimary,
+        },
+        {
+          type: 'box',
+          layout: 'vertical',
+          position: 'absolute',
+          offsetTop: '6%',
+          offsetBottom: '6%',
+          offsetStart: '49%',
+          offsetEnd: '5%',
+          paddingAll: '6px',
+          justifyContent: 'space-between',
+          contents: overlayChildren,
+        },
+      ],
+    },
+    footer,
+  };
+}
+
+/**
+ * Formal Elder Theme 3: Ivory Silk & Champagne Gold Stationery (3:4 Saluting Light Luxury Overlay)
+ */
+function buildFormalIvorySaluteBubble(content: NormalizedCardContent): FlexBubble {
+  const { palette } = getThemeDefinition('formal-ivory-salute');
+
+  const topGroup: FlexComponent[] = [
+    {
+      type: 'text',
+      text: `❖  ${content.yearPrefix}`,
+      size: 'xxs',
+      weight: 'bold',
+      color: palette.accentGold,
+      wrap: true,
+    },
+    {
+      type: 'text',
+      text: content.cardTitle,
+      size: 'lg',
+      weight: 'bold',
+      color: palette.textPrimary,
+      margin: 'xs',
+      wrap: true,
+    },
+    {
+      type: 'box',
+      layout: 'vertical',
+      width: '42px',
+      height: '2px',
+      backgroundColor: palette.accentGoldSoft,
+      margin: 'sm',
+      contents: [{ type: 'filler' }],
+    },
+  ];
+
+  const middleGroup: FlexComponent[] = [];
+  if (content.recipientLine) {
+    middleGroup.push({
+      type: 'text',
+      text: content.recipientLine,
+      size: 'sm',
+      weight: 'bold',
+      color: palette.accentGold,
+      wrap: true,
+    });
+  }
+  middleGroup.push({
+    type: 'text',
+    text: content.message,
+    size: 'xs',
+    color: palette.textSecondary,
+    wrap: true,
+    lineSpacing: '7px',
+    margin: content.recipientLine ? 'xs' : 'none',
+  });
+
+  const sigGroup: FlexComponent[] = [];
+  if (content.closingText || content.senderName) {
+    sigGroup.push({ type: 'separator', color: palette.separatorColor, margin: 'sm' });
+  }
+  if (content.closingText) {
+    sigGroup.push({
+      type: 'text',
+      text: content.closingText,
+      size: 'xxs',
+      color: palette.textMuted,
+      margin: 'sm',
+      wrap: true,
+    });
+  }
+  if (content.senderName) {
+    sigGroup.push({
+      type: 'text',
+      text: content.senderName,
+      size: 'xs',
+      weight: 'bold',
+      color: palette.textPrimary,
+      margin: content.closingText ? 'xs' : 'sm',
+      wrap: true,
+    });
+  }
+  if (content.senderTitle) {
+    sigGroup.push({
+      type: 'text',
+      text: content.senderTitle,
+      size: 'xxs',
+      color: palette.textMuted,
+      margin: 'xs',
+      wrap: true,
+    });
+  }
+
+  const overlayChildren: FlexComponent[] = [
+    { type: 'box', layout: 'vertical', contents: topGroup },
+    { type: 'box', layout: 'vertical', margin: 'md', contents: middleGroup },
+  ];
+  if (sigGroup.length > 0) {
+    overlayChildren.push({ type: 'box', layout: 'vertical', margin: 'md', contents: sigGroup });
+  }
+
+  const btn = buildActionButton(content.actionButton, palette.buttonBg);
+  const footer: FlexBox | undefined = btn
+    ? {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: palette.surfaceSecondary,
+        paddingTop: '8px',
+        paddingBottom: '12px',
+        paddingStart: '18px',
+        paddingEnd: '18px',
+        contents: [btn],
+      }
+    : undefined;
+
+  if (!content.imageUrl) {
+    return {
+      type: 'bubble',
+      size: 'giga',
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: palette.surfacePrimary,
+        paddingAll: '22px',
+        contents: overlayChildren,
+      },
+      footer,
+    };
+  }
+
+  return {
+    type: 'bubble',
+    size: 'giga',
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      paddingAll: '0px',
+      backgroundColor: palette.surfacePrimary,
+      contents: [
+        {
+          type: 'image',
+          url: content.imageUrl,
+          size: 'full',
+          aspectRatio: '3:4',
+          aspectMode: 'cover',
+          backgroundColor: palette.surfacePrimary,
+        },
+        {
+          type: 'box',
+          layout: 'vertical',
+          position: 'absolute',
+          offsetTop: '8%',
+          offsetBottom: '8%',
+          offsetStart: '50%',
+          offsetEnd: '5%',
+          paddingAll: '6px',
+          justifyContent: 'space-between',
+          contents: overlayChildren,
+        },
+      ],
+    },
+    footer,
+  };
+}
+
+/**
+ * Formal Elder Theme 4: Imperial Emerald & Antique Gold Prestige (4:3 Centered Portrait Hero + Velvet Emerald Card)
+ */
+function buildFormalEmeraldHeroBubble(content: NormalizedCardContent): FlexBubble {
+  const { palette } = getThemeDefinition('formal-emerald-hero');
+
+  const plaqueItems: FlexComponent[] = [];
+  if (content.recipientLine) {
+    plaqueItems.push({
+      type: 'text',
+      text: content.recipientLine,
+      size: 'lg',
+      weight: 'bold',
+      color: palette.accentGold,
+      align: 'center',
+      wrap: true,
+    });
+    plaqueItems.push({
+      type: 'separator',
+      color: palette.separatorColor,
+      margin: 'md',
+    });
+  }
+  plaqueItems.push({
+    type: 'text',
+    text: content.message,
+    size: 'md',
+    color: palette.textSecondary,
+    align: 'center',
+    wrap: true,
+    lineSpacing: '9px',
+    margin: content.recipientLine ? 'md' : 'none',
+  });
+
+  const bodyContents: FlexComponent[] = [
+    {
+      type: 'text',
+      text: `❖  ${content.yearTag}  ❖`,
+      size: 'xs',
+      weight: 'bold',
+      color: palette.accentGold,
+      align: 'center',
+      wrap: true,
+    },
+    {
+      type: 'text',
+      text: content.cardTitle,
+      size: 'xxl',
+      weight: 'bold',
+      color: palette.textPrimary,
+      align: 'center',
+      margin: 'xs',
+      wrap: true,
+    },
+    {
+      type: 'box',
+      layout: 'horizontal',
+      justifyContent: 'center',
+      margin: 'md',
+      contents: [
+        {
+          type: 'box',
+          layout: 'vertical',
+          width: '64px',
+          height: '2px',
+          backgroundColor: palette.accentGold,
+          contents: [{ type: 'filler' }],
+        },
+      ],
+    },
+    {
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: palette.surfaceCard,
+      borderColor: palette.accentBorder,
+      borderWidth: '1px',
+      cornerRadius: 'lg',
+      paddingAll: '20px',
+      margin: 'lg',
+      contents: plaqueItems,
+    },
+  ];
+
+  const sigItems: FlexComponent[] = [];
+  if (content.closingText) {
+    sigItems.push({
+      type: 'text',
+      text: content.closingText,
+      size: 'sm',
+      color: palette.textMuted,
+      align: 'center',
+      wrap: true,
+    });
+  }
+  if (content.senderName) {
+    sigItems.push({
+      type: 'text',
+      text: content.senderName,
+      size: 'md',
+      weight: 'bold',
+      color: palette.accentGold,
+      align: 'center',
+      margin: content.closingText ? 'xs' : 'none',
+      wrap: true,
+    });
+  }
+  if (content.senderTitle) {
+    sigItems.push({
+      type: 'text',
+      text: content.senderTitle,
+      size: 'xs',
+      color: palette.textMuted,
+      align: 'center',
+      margin: 'xs',
+      wrap: true,
+    });
+  }
+  if (sigItems.length > 0) {
+    bodyContents.push({
+      type: 'box',
+      layout: 'vertical',
+      margin: 'xl',
+      contents: sigItems,
+    });
+  }
+
+  const footerContents: FlexComponent[] = [
+    {
+      type: 'text',
+      text: `ด้วยความเคารพและปรารถนาดี  •  ${content.yearPrefix}`,
+      size: 'xxs',
+      color: palette.accentGoldSoft,
+      align: 'center',
+      wrap: true,
+    },
+  ];
+  const btn = buildActionButton(content.actionButton, palette.buttonBg);
+  if (btn) footerContents.push(btn);
+
+  return {
+    type: 'bubble',
+    size: 'giga',
+    hero: buildHeroImage(content.imageUrl, palette.surfacePrimary, '4:3'),
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: palette.surfacePrimary,
+      background: {
+        type: 'linearGradient',
+        angle: '180deg',
+        startColor: '#08241C',
+        centerColor: '#0E362B',
+        centerPosition: '50%',
+        endColor: '#061B15',
+      },
+      paddingTop: '18px',
+      paddingBottom: '22px',
+      paddingStart: '20px',
+      paddingEnd: '20px',
+      contents: bodyContents,
+    },
+    footer: {
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: palette.surfaceSecondary,
+      paddingTop: '11px',
+      paddingBottom: '13px',
+      paddingStart: '20px',
+      paddingEnd: '20px',
+      contents: footerContents,
+    },
+    styles: {
+      footer: {
+        separator: true,
+        separatorColor: palette.separatorColor,
+      },
+    },
+  };
+}
+
+/**
  * Special Theme 1: Royal Thai Police Officer Crimson & Gold (4:5 Seamless Overlay)
  */
 function buildThemePoliceBubble(content: NormalizedCardContent): FlexBubble {
@@ -3056,6 +3728,18 @@ export function generateFlexMessage(
 
   let bubble: FlexBubble;
   switch (card.themeId) {
+    case 'formal-navy-salute':
+      bubble = buildFormalNavySaluteBubble(content);
+      break;
+    case 'formal-crimson-standing':
+      bubble = buildFormalCrimsonStandingBubble(content);
+      break;
+    case 'formal-ivory-salute':
+      bubble = buildFormalIvorySaluteBubble(content);
+      break;
+    case 'formal-emerald-hero':
+      bubble = buildFormalEmeraldHeroBubble(content);
+      break;
     case 'theme-police':
       bubble = buildThemePoliceBubble(content);
       break;
@@ -3102,7 +3786,7 @@ export function generateFlexMessage(
       bubble = buildModernCelebrationBubble(content);
       break;
     default:
-      bubble = buildThemePoliceBubble(content);
+      bubble = buildFormalNavySaluteBubble(content);
       break;
   }
 
