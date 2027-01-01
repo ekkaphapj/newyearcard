@@ -196,8 +196,8 @@ function FlexTextNode({
         whiteSpace: node.wrap ? 'pre-wrap' : 'nowrap',
         overflow: node.wrap ? 'visible' : 'hidden',
         textOverflow: node.wrap ? 'clip' : 'ellipsis',
-        overflowWrap: 'anywhere',
-        wordBreak: 'break-word',
+        overflowWrap: 'break-word',
+        wordBreak: 'normal',
         minWidth: 0,
       }}
     >
@@ -423,6 +423,7 @@ export const FlexPreviewRenderer: React.FC<FlexPreviewRendererProps> = ({
 
   return (
     <div
+      lang="th"
       data-testid="flex-bubble-preview"
       className="w-full overflow-hidden rounded-[17px] shadow-[0_12px_32px_rgba(0,0,0,0.28)]"
       style={{

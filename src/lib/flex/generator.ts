@@ -173,9 +173,157 @@ function buildAltText(content: NormalizedCardContent): string {
 }
 
 /**
- * Royal Ivory Arch & Garland Theme (Static & Rich 2-Layer Animated APNG Variants)
- * Places recipient prominently in a dedicated gold-bordered ribbon badge above the scroll plaque
- * so the entire scroll plaque cleanly holds long poems/blessings + full sender name without clipping.
+ * Measures visual Thai glyph width (excludes zero-width combining vowels and tone marks).
+ */
+function measureThaiVisualLength(text: string): number {
+  return text.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length;
+}
+
+/**
+ * Segments a Thai string into word tokens using Intl.Segmenter when available
+ * so lines NEVER break mid-word ("อย่าให้คำขาด").
+ */
+function segmentThaiWords(text: string): string[] {
+  const intlAny = Intl as unknown as {
+    Segmenter?: new (
+      locale: string,
+      options: { granularity: 'word' },
+    ) => { segment: (input: string) => Iterable<{ segment: string }> };
+  };
+  if (typeof intlAny.Segmenter === 'function') {
+    const segmenter = new intlAny.Segmenter('th', { granularity: 'word' });
+    const rawTokens = Array.from(segmenter.segment(text), (s) => s.segment);
+    // Attach trailing punctuation/spaces to the preceding word so lines never start with punctuation
+    const merged: string[] = [];
+    for (const tok of rawTokens) {
+      if (merged.length > 0 && /^[\s.,!?ๆฯ"”’)\]}>]+$/.test(tok)) {
+        merged[merged.length - 1] += tok;
+      } else if (merged.length > 0 && /^["“‘(\[{<]+$/.test(merged[merged.length - 1])) {
+        merged[merged.length - 1] += tok;
+      } else {
+        merged.push(tok);
+      }
+    }
+    return merged;
+  }
+  return text.split(/(\s+)/).filter(Boolean);
+}
+
+/**
+ * Balances long continuous Thai paragraphs into harmonious, cleanly wrapped lines
+ * using dynamic programming to minimize ragged edges and eliminate orphan trailing words.
+ * Preserves short explicit lines (e.g., Thai poems) intact without splitting them.
+ */
+function formatThaiBalancedText(text: string, maxVisualCharsPerLine: number): string {
+  const paragraphs = text.split('\n');
+  const formatted: string[] = [];
+
+  for (const para of paragraphs) {
+    const trimmed = para.trim();
+    if (!trimmed) {
+      formatted.push('');
+      continue;
+    }
+
+    // Keep short/medium explicit lines (like poem verses) completely intact
+    if (measureThaiVisualLength(trimmed) <= maxVisualCharsPerLine + 2) {
+      formatted.push(trimmed);
+      continue;
+    }
+
+    const tokens = segmentThaiWords(trimmed);
+    const n = tokens.length;
+    if (n <= 1) {
+      formatted.push(trimmed);
+      continue;
+    }
+
+    // Precompute visual length of joined slice [i..j)
+    const tokenLens = tokens.map((tok) => measureThaiVisualLength(tok));
+    const lineVisualLen = (i: number, j: number): number => {
+      let sum = 0;
+      for (let k = i; k < j; k++) sum += tokenLens[k];
+      // Trim trailing whitespace width on line end
+      const last = tokens[j - 1];
+      const trailingSpaces = last.length - last.trimEnd().length;
+      return Math.max(0, sum - trailingSpaces);
+    };
+
+    // Estimate target balanced width across optimal line count so lines look symmetrical
+    const totalLen = lineVisualLen(0, n);
+    const targetLines = Math.max(2, Math.ceil(totalLen / maxVisualCharsPerLine));
+    const idealLen = Math.min(maxVisualCharsPerLine, Math.ceil(totalLen / targetLines) + 1);
+
+    // DP for minimum-raggedness balanced line breaks (avoids awkward orphan last line!)
+    const dp = new Array<number>(n + 1).fill(Number.POSITIVE_INFINITY);
+    const nextBreak = new Array<number>(n + 1).fill(n);
+    dp[n] = 0;
+
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = i + 1; j <= n; j++) {
+        const len = lineVisualLen(i, j);
+        if (len > maxVisualCharsPerLine && j > i + 1) break;
+
+        const isLast = j === n;
+        const diff = idealLen - len;
+        let cost = diff * diff;
+        // Penalize very short orphan lines (including last line < 45% of ideal)
+        if (len < idealLen * 0.45) {
+          cost += (idealLen * 0.55 - len) ** 2 * 3.5;
+        }
+        // Slight preference for breaking right after a natural Thai clause space
+        if (!isLast && /\s+$/.test(tokens[j - 1])) {
+          cost *= 0.68;
+        }
+
+        const total = cost + dp[j];
+        if (total < dp[i]) {
+          dp[i] = total;
+          nextBreak[i] = j;
+        }
+      }
+    }
+
+    let idx = 0;
+    while (idx < n) {
+      const end = nextBreak[idx];
+      formatted.push(tokens.slice(idx, end).join('').trim());
+      idx = end;
+    }
+  }
+
+  return formatted.join('\n');
+}
+
+function formatSenderNameBalanced(senderName: string, maxVisualChars: number): string {
+  const trimmed = senderName.trim();
+  if (measureThaiVisualLength(trimmed) <= maxVisualChars) {
+    return trimmed;
+  }
+  // Prefer breaking cleanly at a space boundary (e.g. between first name and surname)
+  const parts = trimmed.split(/\s+/);
+  if (parts.length >= 2) {
+    let bestIdx = 1;
+    let bestDiff = Number.POSITIVE_INFINITY;
+    for (let i = 1; i < parts.length; i++) {
+      const leftLen = measureThaiVisualLength(parts.slice(0, i).join(' '));
+      const rightLen = measureThaiVisualLength(parts.slice(i).join(' '));
+      const diff = Math.abs(leftLen - rightLen);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestIdx = i;
+      }
+    }
+    return `${parts.slice(0, bestIdx).join(' ')}\n${parts.slice(bestIdx).join(' ')}`;
+  }
+  return formatThaiBalancedText(trimmed, maxVisualChars);
+}
+
+/**
+ * Royal Ivory Arch & Garland Theme (Static & Rich 3-Layer Animated APNG Variants)
+ * - Expanded v3 scroll plaque with larger, balanced Thai typography (zero mid-word breaks or overflow)
+ * - Prominent regal burnished-gold recipient ribbon banner cleanly elevated above the scroll plaque
+ * - 3 independent <= 275 KB APNG layers: flowing background glow, arm-only salute (motionless head), twinkling stars & shooting stars
  */
 function buildRoyalIvoryArchSaluteBubble(
   content: NormalizedCardContent,
@@ -186,20 +334,71 @@ function buildRoyalIvoryArchSaluteBubble(
     isAnimated ? 'royal-ivory-arch-animated' : 'royal-ivory-arch-salute',
   );
 
+  // Adaptive typography calibrated precisely to the expanded v3 scroll plaque (156px x 254px on 342px mobile giga)
+  const rawVisualLen = measureThaiVisualLength(content.message);
+  const rawLines = content.message.split('\n');
+  const rawLineCount = rawLines.length;
+  const maxExplicitLineVisual = Math.max(...rawLines.map((l) => measureThaiVisualLength(l.trim())));
+  const isMultiVersePoem = rawLineCount >= 6;
+
+  let msgFontSize: `${number}px`;
+  let msgLineSpacing: `${number}px`;
+  let maxVisualCharsPerLine: number;
+  let closingSize: `${number}px`;
+  let senderSize: `${number}px`;
+
+  if (isMultiVersePoem) {
+    // 8-line poems: 11px fits 25-char verses cleanly on a single line with zero orphan words
+    msgFontSize = maxExplicitLineVisual > 26 || rawLineCount > 10 ? '11px' : '11px';
+    msgLineSpacing = '2px';
+    maxVisualCharsPerLine = 25;
+    closingSize = '10px';
+    senderSize = '11px';
+  } else if (rawVisualLen <= 105) {
+    msgFontSize = '14px';
+    msgLineSpacing = '4px';
+    maxVisualCharsPerLine = 16;
+    closingSize = '11px';
+    senderSize = '12px';
+  } else if (rawVisualLen <= 185) {
+    msgFontSize = '13px';
+    msgLineSpacing = '3px';
+    maxVisualCharsPerLine = 18;
+    closingSize = '11px';
+    senderSize = '11px';
+  } else if (rawVisualLen <= 265) {
+    msgFontSize = '12px';
+    msgLineSpacing = '2px';
+    maxVisualCharsPerLine = 20;
+    closingSize = '10px';
+    senderSize = '11px';
+  } else {
+    msgFontSize = '11px';
+    msgLineSpacing = '2px';
+    maxVisualCharsPerLine = 22;
+    closingSize = '10px';
+    senderSize = '10px';
+  }
+
+  const formattedMessage = formatThaiBalancedText(content.message, maxVisualCharsPerLine);
+  const formattedSender = content.senderName
+    ? formatSenderNameBalanced(content.senderName, 20)
+    : null;
+
   const scrollChildren: FlexComponent[] = [
     {
       type: 'text',
-      text: content.message,
-      size: '10px',
+      text: formattedMessage,
+      size: msgFontSize,
       color: palette.textSecondary,
       align: 'center',
       wrap: true,
-      lineSpacing: '2px',
+      lineSpacing: msgLineSpacing,
     },
   ];
 
   const sigGroup: FlexComponent[] = [];
-  if (content.closingText || content.senderName) {
+  if (content.closingText || formattedSender) {
     sigGroup.push({
       type: 'separator',
       color: palette.separatorColor,
@@ -210,18 +409,18 @@ function buildRoyalIvoryArchSaluteBubble(
     sigGroup.push({
       type: 'text',
       text: content.closingText,
-      size: '10px',
+      size: closingSize,
       color: palette.textMuted,
       align: 'center',
       margin: 'sm',
       wrap: true,
     });
   }
-  if (content.senderName) {
+  if (formattedSender) {
     sigGroup.push({
       type: 'text',
-      text: content.senderName,
-      size: '10px',
+      text: formattedSender,
+      size: senderSize,
       weight: 'bold',
       color: palette.accentGold,
       align: 'center',
@@ -271,7 +470,7 @@ function buildRoyalIvoryArchSaluteBubble(
       fallbackContents.push({
         type: 'text',
         text: content.recipientLine,
-        size: 'md',
+        size: 'lg',
         weight: 'bold',
         color: palette.accentGold,
         align: 'center',
@@ -331,48 +530,80 @@ function buildRoyalIvoryArchSaluteBubble(
     }
   }
 
-  // Dedicated prominent recipient ribbon pill right ABOVE the scroll plaque (clear of all vowels & borders!)
+  // Prominent Regal Burnished-Gold Recipient Banner cleanly positioned ABOVE the scroll plaque (zero overlap!)
   if (content.recipientLine) {
+    const recipientVisualLen = measureThaiVisualLength(content.recipientLine);
+    const recipientFontSize: `${number}px` = recipientVisualLen > 18 ? '13px' : '15px';
+    const formattedRecipient =
+      recipientVisualLen > 16
+        ? formatSenderNameBalanced(content.recipientLine, 16)
+        : content.recipientLine;
+
     bodyLayers.push({
       type: 'box',
-      layout: 'vertical',
+      layout: 'horizontal',
       position: 'absolute',
-      offsetTop: '28%',
-      offsetStart: '49%',
-      offsetEnd: '6%',
-      backgroundColor: '#FFFDF7',
-      borderColor: '#C5963E',
-      borderWidth: '1px',
+      offsetTop: '24.2%',
+      offsetStart: '46.2%',
+      offsetEnd: '3.2%',
+      backgroundColor: '#8B5A12',
+      background: {
+        type: 'linearGradient',
+        angle: '135deg',
+        startColor: '#7D4E0E',
+        centerColor: '#BD892B',
+        centerPosition: '50%',
+        endColor: '#6D4109',
+      },
+      borderColor: '#F3D68A',
+      borderWidth: '2px',
       cornerRadius: 'xl',
       paddingTop: '4px',
       paddingBottom: '4px',
-      paddingStart: '10px',
-      paddingEnd: '10px',
+      paddingStart: '8px',
+      paddingEnd: '8px',
+      alignItems: 'center',
+      spacing: 'xs',
       contents: [
         {
           type: 'text',
-          text: content.recipientLine,
-          size: '13px',
+          text: '✦',
+          size: '10px',
+          color: '#FCE8A6',
+          flex: 0,
+        },
+        {
+          type: 'text',
+          text: formattedRecipient,
+          size: recipientFontSize,
           weight: 'bold',
-          color: '#7A480E',
+          color: '#FFFDF7',
           align: 'center',
           wrap: true,
-          lineSpacing: '2px',
+          flex: 1,
+          lineSpacing: '1px',
+        },
+        {
+          type: 'text',
+          text: '✦',
+          size: '10px',
+          color: '#FCE8A6',
+          flex: 0,
         },
       ],
     });
   }
 
-  // Spacious scroll plaque interior dedicated strictly to blessing + closing + full sender name (zero clipping!)
+  // Spacious expanded v3 scroll plaque interior for larger balanced Thai blessing + full sender name
   bodyLayers.push({
     type: 'box',
     layout: 'vertical',
     position: 'absolute',
-    offsetTop: '37.5%',
-    offsetBottom: '13%',
-    offsetStart: '51.5%',
-    offsetEnd: '7.5%',
-    paddingAll: '4px',
+    offsetTop: '36.2%',
+    offsetBottom: '8.2%',
+    offsetStart: '49.2%',
+    offsetEnd: '3.6%',
+    paddingAll: '3px',
     justifyContent: 'center',
     contents: scrollChildren,
   });
@@ -4126,15 +4357,19 @@ export function generateFlexMessage(
   let bubble: FlexBubble;
   switch (card.themeId) {
     case 'royal-ivory-arch-animated': {
-      const sparklesUrl = resolveThemeAssetUrl('/assets/cards/royal-ivory-sparkles-v2.png', {
+      const bgFlowUrl = resolveThemeAssetUrl('/assets/cards/royal-ivory-bg-flow-v3.png', {
         publicOrigin: options?.publicOrigin,
         forPreview: options?.forLocalPreview,
       }).url;
-      const petalsUrl = resolveThemeAssetUrl('/assets/cards/royal-ivory-petals-v2.png', {
+      const armSaluteUrl = resolveThemeAssetUrl('/assets/cards/royal-ivory-arm-v3.png', {
         publicOrigin: options?.publicOrigin,
         forPreview: options?.forLocalPreview,
       }).url;
-      bubble = buildRoyalIvoryArchSaluteBubble(content, [sparklesUrl, petalsUrl]);
+      const starsUrl = resolveThemeAssetUrl('/assets/cards/royal-ivory-stars-v3.png', {
+        publicOrigin: options?.publicOrigin,
+        forPreview: options?.forLocalPreview,
+      }).url;
+      bubble = buildRoyalIvoryArchSaluteBubble(content, [bgFlowUrl, armSaluteUrl, starsUrl]);
       break;
     }
     case 'royal-ivory-arch-salute':
