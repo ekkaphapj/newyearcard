@@ -83,7 +83,8 @@ describe('LINE Flex Message Generator & Validator', () => {
 
       if (theme.id === 'royal-ivory-arch-animated') {
         expect(fullJson).toContain('"animated":true');
-        expect(fullJson).toContain('https://newyear2027.pages.dev/assets/cards/royal-ivory-shimmer.png');
+        expect(fullJson).toContain('https://newyear2027.pages.dev/assets/cards/royal-ivory-sparkles-v2.png');
+        expect(fullJson).toContain('https://newyear2027.pages.dev/assets/cards/royal-ivory-petals-v2.png');
       }
 
       // Verify footer includes URI Action Button

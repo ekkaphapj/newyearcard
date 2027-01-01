@@ -173,37 +173,20 @@ function buildAltText(content: NormalizedCardContent): string {
 }
 
 /**
- * Royal Ivory Arch & Garland Theme (Static & Animated APNG Variants)
- * Animated variant layers a lightweight looping 144 KB transparent APNG (`animated: true`, <= 300 KB LINE limit)
- * directly over the static sRGB artwork without blocking the editable scroll plaque text.
+ * Royal Ivory Arch & Garland Theme (Static & Rich 2-Layer Animated APNG Variants)
+ * Places recipient prominently in a dedicated gold-bordered ribbon badge above the scroll plaque
+ * so the entire scroll plaque cleanly holds long poems/blessings + full sender name without clipping.
  */
 function buildRoyalIvoryArchSaluteBubble(
   content: NormalizedCardContent,
-  animatedOverlayUrl?: string | null,
+  animatedOverlayUrls?: string[],
 ): FlexBubble {
+  const isAnimated = Boolean(animatedOverlayUrls && animatedOverlayUrls.length > 0);
   const { palette } = getThemeDefinition(
-    animatedOverlayUrl ? 'royal-ivory-arch-animated' : 'royal-ivory-arch-salute',
+    isAnimated ? 'royal-ivory-arch-animated' : 'royal-ivory-arch-salute',
   );
 
-  const topGroup: FlexComponent[] = [];
-  if (content.recipientLine) {
-    topGroup.push({
-      type: 'text',
-      text: content.recipientLine,
-      size: '12px',
-      weight: 'bold',
-      color: palette.accentGold,
-      align: 'center',
-      wrap: true,
-    });
-  }
-  topGroup.push({
-    type: 'separator',
-    color: palette.separatorColor,
-    margin: content.recipientLine ? 'sm' : 'none',
-  });
-
-  const middleGroup: FlexComponent[] = [
+  const scrollChildren: FlexComponent[] = [
     {
       type: 'text',
       text: content.message,
@@ -211,7 +194,7 @@ function buildRoyalIvoryArchSaluteBubble(
       color: palette.textSecondary,
       align: 'center',
       wrap: true,
-      lineSpacing: '3px',
+      lineSpacing: '2px',
     },
   ];
 
@@ -220,7 +203,7 @@ function buildRoyalIvoryArchSaluteBubble(
     sigGroup.push({
       type: 'separator',
       color: palette.separatorColor,
-      margin: 'xs',
+      margin: 'sm',
     });
   }
   if (content.closingText) {
@@ -259,15 +242,11 @@ function buildRoyalIvoryArchSaluteBubble(
     });
   }
 
-  const overlayChildren: FlexComponent[] = [
-    { type: 'box', layout: 'vertical', contents: topGroup },
-    { type: 'box', layout: 'vertical', margin: 'sm', contents: middleGroup },
-  ];
   if (sigGroup.length > 0) {
-    overlayChildren.push({
+    scrollChildren.push({
       type: 'box',
       layout: 'vertical',
-      margin: 'sm',
+      margin: 'xs',
       contents: sigGroup,
     });
   }
@@ -287,6 +266,20 @@ function buildRoyalIvoryArchSaluteBubble(
     : undefined;
 
   if (!content.imageUrl) {
+    const fallbackContents: FlexComponent[] = [];
+    if (content.recipientLine) {
+      fallbackContents.push({
+        type: 'text',
+        text: content.recipientLine,
+        size: 'md',
+        weight: 'bold',
+        color: palette.accentGold,
+        align: 'center',
+        margin: 'none',
+        wrap: true,
+      });
+    }
+    fallbackContents.push(...scrollChildren);
     return {
       type: 'bubble',
       size: 'giga',
@@ -295,7 +288,8 @@ function buildRoyalIvoryArchSaluteBubble(
         layout: 'vertical',
         backgroundColor: palette.surfacePrimary,
         paddingAll: '22px',
-        contents: overlayChildren,
+        spacing: 'sm',
+        contents: fallbackContents,
       },
       footer,
     };
@@ -312,40 +306,75 @@ function buildRoyalIvoryArchSaluteBubble(
     },
   ];
 
-  if (animatedOverlayUrl) {
+  if (animatedOverlayUrls && animatedOverlayUrls.length > 0) {
+    for (const overlayUrl of animatedOverlayUrls) {
+      bodyLayers.push({
+        type: 'box',
+        layout: 'vertical',
+        position: 'absolute',
+        offsetTop: '0px',
+        offsetBottom: '0px',
+        offsetStart: '0px',
+        offsetEnd: '0px',
+        paddingAll: '0px',
+        contents: [
+          {
+            type: 'image',
+            url: overlayUrl,
+            animated: true,
+            size: 'full',
+            aspectRatio: '3:4',
+            aspectMode: 'cover',
+          },
+        ],
+      });
+    }
+  }
+
+  // Dedicated prominent recipient ribbon pill right ABOVE the scroll plaque (clear of all vowels & borders!)
+  if (content.recipientLine) {
     bodyLayers.push({
       type: 'box',
       layout: 'vertical',
       position: 'absolute',
-      offsetTop: '0px',
-      offsetBottom: '0px',
-      offsetStart: '0px',
-      offsetEnd: '0px',
-      paddingAll: '0px',
+      offsetTop: '28%',
+      offsetStart: '49%',
+      offsetEnd: '6%',
+      backgroundColor: '#FFFDF7',
+      borderColor: '#C5963E',
+      borderWidth: '1px',
+      cornerRadius: 'xl',
+      paddingTop: '4px',
+      paddingBottom: '4px',
+      paddingStart: '10px',
+      paddingEnd: '10px',
       contents: [
         {
-          type: 'image',
-          url: animatedOverlayUrl,
-          animated: true,
-          size: 'full',
-          aspectRatio: '3:4',
-          aspectMode: 'cover',
+          type: 'text',
+          text: content.recipientLine,
+          size: '13px',
+          weight: 'bold',
+          color: '#7A480E',
+          align: 'center',
+          wrap: true,
+          lineSpacing: '2px',
         },
       ],
     });
   }
 
+  // Spacious scroll plaque interior dedicated strictly to blessing + closing + full sender name (zero clipping!)
   bodyLayers.push({
     type: 'box',
     layout: 'vertical',
     position: 'absolute',
-    offsetTop: '39%',
-    offsetBottom: '15%',
-    offsetStart: '53%',
-    offsetEnd: '9%',
-    paddingAll: '2px',
+    offsetTop: '37.5%',
+    offsetBottom: '13%',
+    offsetStart: '51.5%',
+    offsetEnd: '7.5%',
+    paddingAll: '4px',
     justifyContent: 'center',
-    contents: overlayChildren,
+    contents: scrollChildren,
   });
 
   return {
@@ -4097,11 +4126,15 @@ export function generateFlexMessage(
   let bubble: FlexBubble;
   switch (card.themeId) {
     case 'royal-ivory-arch-animated': {
-      const shimmerUrl = resolveThemeAssetUrl('/assets/cards/royal-ivory-shimmer.png', {
+      const sparklesUrl = resolveThemeAssetUrl('/assets/cards/royal-ivory-sparkles-v2.png', {
         publicOrigin: options?.publicOrigin,
         forPreview: options?.forLocalPreview,
       }).url;
-      bubble = buildRoyalIvoryArchSaluteBubble(content, shimmerUrl);
+      const petalsUrl = resolveThemeAssetUrl('/assets/cards/royal-ivory-petals-v2.png', {
+        publicOrigin: options?.publicOrigin,
+        forPreview: options?.forLocalPreview,
+      }).url;
+      bubble = buildRoyalIvoryArchSaluteBubble(content, [sparklesUrl, petalsUrl]);
       break;
     }
     case 'royal-ivory-arch-salute':

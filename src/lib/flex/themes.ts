@@ -31,8 +31,8 @@ export const CARD_THEMES: readonly CardThemeDefinition[] = [
     id: 'royal-ivory-arch-animated',
     nameTh: 'ซุ้มลายไทย งาช้าง ✨ เคลื่อนไหว (APNG)',
     nameEn: 'Royal Ivory Arch Animated',
-    subtitle: 'การ์ดซุ้มทองงาช้างพร้อมประกายดาวสีทอง แสงกวาดป้าย และกลีบมะลิเคลื่อนไหว (APNG 144 KB)',
-    layoutStyleLabel: 'เคลื่อนไหว APNG ประกายทอง + แก้ไขคำอวยพรได้',
+    subtitle: 'การ์ดซุ้มทองงาช้างพร้อมพลุทอง ประกายดาว แสงกวาดป้าย และกลีบมะลิโปรยปราย 2 เลเยอร์ + ป้ายชื่อผู้รับเด่นด้านบน',
+    layoutStyleLabel: 'เคลื่อนไหว 2 เลเยอร์ APNG + ป้ายชื่อผู้รับเด่น',
     assetPath: '/assets/cards/royal-ivory-arch-salute-v2.jpg',
     swatchColors: ['#FBF6EA', '#F0BC3E', '#7A5218'],
     palette: {
