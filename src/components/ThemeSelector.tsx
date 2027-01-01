@@ -39,8 +39,11 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
             theme.id.startsWith('portrait-') ||
             theme.id.startsWith('seamless-') ||
             theme.id.startsWith('theme-');
-          const badgeLabel = theme.id.startsWith('royal-')
-            ? 'ลายไทยทองคำ'
+          const badgeLabel =
+            theme.id === 'royal-ivory-arch-animated'
+              ? '✨ เคลื่อนไหว'
+              : theme.id.startsWith('royal-')
+                ? 'ลายไทยทองคำ'
             : theme.id.startsWith('formal-')
               ? 'ผู้ใหญ่ • เรียบหรู'
               : theme.id === 'theme-police'

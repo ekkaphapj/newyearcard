@@ -28,6 +28,29 @@ export interface CardThemeDefinition {
 
 export const CARD_THEMES: readonly CardThemeDefinition[] = [
   {
+    id: 'royal-ivory-arch-animated',
+    nameTh: 'ซุ้มลายไทย งาช้าง ✨ เคลื่อนไหว (APNG)',
+    nameEn: 'Royal Ivory Arch Animated',
+    subtitle: 'การ์ดซุ้มทองงาช้างพร้อมประกายดาวสีทอง แสงกวาดป้าย และกลีบมะลิเคลื่อนไหว (APNG 144 KB)',
+    layoutStyleLabel: 'เคลื่อนไหว APNG ประกายทอง + แก้ไขคำอวยพรได้',
+    assetPath: '/assets/cards/royal-ivory-arch-salute-v2.jpg',
+    swatchColors: ['#FBF6EA', '#F0BC3E', '#7A5218'],
+    palette: {
+      surfacePrimary: '#FBF6EA',
+      surfaceSecondary: '#F2E7D0',
+      surfaceCard: '#FFFDF8',
+      accentGold: '#7A5218',
+      accentGoldSoft: '#C8A458',
+      accentBorder: '#D4B678',
+      textPrimary: '#2C1F12',
+      textSecondary: '#2C1F12',
+      textMuted: '#5E4527',
+      buttonBg: '#7A5218',
+      separatorColor: '#D6B87A',
+      isLight: true,
+    },
+  },
+  {
     id: 'royal-ivory-arch-salute',
     nameTh: 'ซุ้มลายไทย งาช้าง-มาลัยทอง (วันทยหัตถ์)',
     nameEn: 'Royal Ivory Thai Arch & Garland',

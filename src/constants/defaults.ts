@@ -79,7 +79,7 @@ export function createDefaultCardData(): GreetingCardData {
     customImageUrl: '',
     showRecipient: true,
     showSender: true,
-    themeId: 'royal-ivory-arch-salute',
+    themeId: 'royal-ivory-arch-animated',
     bubbleSize: 'giga',
     yearFormat: '๒๕๗๐',
     showActionButton: false,

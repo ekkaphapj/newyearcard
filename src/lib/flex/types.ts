@@ -46,6 +46,7 @@ export interface FlexText {
 export interface FlexImage {
   type: 'image';
   url: string;
+  animated?: boolean;
   flex?: number;
   margin?: FlexSpacing;
   align?: 'start' | 'end' | 'center';
@@ -54,6 +55,11 @@ export interface FlexImage {
   aspectRatio?: string;
   aspectMode?: 'cover' | 'fit';
   backgroundColor?: string;
+  position?: 'relative' | 'absolute';
+  offsetTop?: FlexSpacing | `${number}px` | `${number}%`;
+  offsetBottom?: FlexSpacing | `${number}px` | `${number}%`;
+  offsetStart?: FlexSpacing | `${number}px` | `${number}%`;
+  offsetEnd?: FlexSpacing | `${number}px` | `${number}%`;
   action?: FlexUriAction;
 }
 

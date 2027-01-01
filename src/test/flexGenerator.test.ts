@@ -51,8 +51,8 @@ describe('Greeting Templates & Defaults', () => {
 describe('LINE Flex Message Generator & Validator', () => {
   const prodOptions = { publicOrigin: 'https://newyear2027.pages.dev' };
 
-  it('generates valid, structurally distinct Flex JSON for all 22 themes including Royal Ivory Thai Arch & Garland card', () => {
-    expect(CARD_THEMES).toHaveLength(22);
+  it('generates valid, structurally distinct Flex JSON for all 23 themes including Animated APNG Royal Ivory Arch card', () => {
+    expect(CARD_THEMES).toHaveLength(23);
 
     const structuralFingerprints = new Set<string>();
 
@@ -81,6 +81,11 @@ describe('LINE Flex Message Generator & Validator', () => {
       const fullJson = JSON.stringify(msg.contents);
       expect(fullJson).toContain(`https://newyear2027.pages.dev${theme.assetPath}`);
 
+      if (theme.id === 'royal-ivory-arch-animated') {
+        expect(fullJson).toContain('"animated":true');
+        expect(fullJson).toContain('https://newyear2027.pages.dev/assets/cards/royal-ivory-shimmer.png');
+      }
+
       // Verify footer includes URI Action Button
       const footerJson = JSON.stringify(msg.contents.footer);
       expect(footerJson).toContain('"type":"button"');
@@ -102,8 +107,8 @@ describe('LINE Flex Message Generator & Validator', () => {
       structuralFingerprints.add(fingerprint);
     }
 
-    // All 22 themes must have distinct layouts/structures
-    expect(structuralFingerprints.size).toBe(22);
+    // All 23 themes must have distinct layouts/structures
+    expect(structuralFingerprints.size).toBe(23);
   });
 
   it('handles very long multi-line Thai greeting text safely with wrap: true and valid altText', () => {

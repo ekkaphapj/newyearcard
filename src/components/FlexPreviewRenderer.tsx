@@ -106,9 +106,11 @@ function FlexImageNode({
   isHero?: boolean;
   previewAssetOverrideUrl?: string | null;
 }) {
+  const assetsMarker = '/assets/cards/';
+  const markerIdx = image.url.indexOf(assetsMarker);
   const effectiveUrl =
-    previewAssetOverrideUrl && image.url.includes('/assets/cards/')
-      ? previewAssetOverrideUrl
+    previewAssetOverrideUrl && markerIdx !== -1
+      ? image.url.slice(markerIdx)
       : image.url;
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const hasError = failedUrl === effectiveUrl;
@@ -118,9 +120,10 @@ function FlexImageNode({
       style={{
         width: image.size === 'full' || isHero ? '100%' : image.size ?? '100%',
         aspectRatio: parseAspectRatio(image.aspectRatio),
-        backgroundColor: image.backgroundColor ?? '#111827',
+        backgroundColor: image.animated ? 'transparent' : image.backgroundColor ?? '#111827',
         overflow: 'hidden',
         position: 'relative',
+        pointerEvents: image.animated ? 'none' : undefined,
       }}
     >
       {hasError ? (

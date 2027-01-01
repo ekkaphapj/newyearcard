@@ -173,10 +173,17 @@ function buildAltText(content: NormalizedCardContent): string {
 }
 
 /**
- * Royal Ivory Arch & Garland Theme (Top Thai Cartouche + Officer under Gold Arch Left + Ivory Scroll Plaque Right)
+ * Royal Ivory Arch & Garland Theme (Static & Animated APNG Variants)
+ * Animated variant layers a lightweight looping 144 KB transparent APNG (`animated: true`, <= 300 KB LINE limit)
+ * directly over the static sRGB artwork without blocking the editable scroll plaque text.
  */
-function buildRoyalIvoryArchSaluteBubble(content: NormalizedCardContent): FlexBubble {
-  const { palette } = getThemeDefinition('royal-ivory-arch-salute');
+function buildRoyalIvoryArchSaluteBubble(
+  content: NormalizedCardContent,
+  animatedOverlayUrl?: string | null,
+): FlexBubble {
+  const { palette } = getThemeDefinition(
+    animatedOverlayUrl ? 'royal-ivory-arch-animated' : 'royal-ivory-arch-salute',
+  );
 
   const topGroup: FlexComponent[] = [];
   if (content.recipientLine) {
@@ -294,6 +301,53 @@ function buildRoyalIvoryArchSaluteBubble(content: NormalizedCardContent): FlexBu
     };
   }
 
+  const bodyLayers: FlexComponent[] = [
+    {
+      type: 'image',
+      url: content.imageUrl,
+      size: 'full',
+      aspectRatio: '3:4',
+      aspectMode: 'cover',
+      backgroundColor: palette.surfacePrimary,
+    },
+  ];
+
+  if (animatedOverlayUrl) {
+    bodyLayers.push({
+      type: 'box',
+      layout: 'vertical',
+      position: 'absolute',
+      offsetTop: '0px',
+      offsetBottom: '0px',
+      offsetStart: '0px',
+      offsetEnd: '0px',
+      paddingAll: '0px',
+      contents: [
+        {
+          type: 'image',
+          url: animatedOverlayUrl,
+          animated: true,
+          size: 'full',
+          aspectRatio: '3:4',
+          aspectMode: 'cover',
+        },
+      ],
+    });
+  }
+
+  bodyLayers.push({
+    type: 'box',
+    layout: 'vertical',
+    position: 'absolute',
+    offsetTop: '39%',
+    offsetBottom: '15%',
+    offsetStart: '53%',
+    offsetEnd: '9%',
+    paddingAll: '2px',
+    justifyContent: 'center',
+    contents: overlayChildren,
+  });
+
   return {
     type: 'bubble',
     size: 'giga',
@@ -302,28 +356,7 @@ function buildRoyalIvoryArchSaluteBubble(content: NormalizedCardContent): FlexBu
       layout: 'vertical',
       paddingAll: '0px',
       backgroundColor: palette.surfacePrimary,
-      contents: [
-        {
-          type: 'image',
-          url: content.imageUrl,
-          size: 'full',
-          aspectRatio: '3:4',
-          aspectMode: 'cover',
-          backgroundColor: palette.surfacePrimary,
-        },
-        {
-          type: 'box',
-          layout: 'vertical',
-          position: 'absolute',
-          offsetTop: '39%',
-          offsetBottom: '15%',
-          offsetStart: '53%',
-          offsetEnd: '9%',
-          paddingAll: '2px',
-          justifyContent: 'center',
-          contents: overlayChildren,
-        },
-      ],
+      contents: bodyLayers,
     },
     footer,
   };
@@ -4063,6 +4096,14 @@ export function generateFlexMessage(
 
   let bubble: FlexBubble;
   switch (card.themeId) {
+    case 'royal-ivory-arch-animated': {
+      const shimmerUrl = resolveThemeAssetUrl('/assets/cards/royal-ivory-shimmer.png', {
+        publicOrigin: options?.publicOrigin,
+        forPreview: options?.forLocalPreview,
+      }).url;
+      bubble = buildRoyalIvoryArchSaluteBubble(content, shimmerUrl);
+      break;
+    }
     case 'royal-ivory-arch-salute':
       bubble = buildRoyalIvoryArchSaluteBubble(content);
       break;
