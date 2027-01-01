@@ -178,7 +178,7 @@ function buildRoyalIvoryArchSaluteBubble(content: NormalizedCardContent): FlexBu
     topGroup.push({
       type: 'text',
       text: content.recipientLine,
-      size: '13px',
+      size: '12px',
       weight: 'bold',
       color: palette.accentGold,
       align: 'center',
@@ -186,44 +186,39 @@ function buildRoyalIvoryArchSaluteBubble(content: NormalizedCardContent): FlexBu
     });
   }
   topGroup.push({
-    type: 'text',
-    text: '── ❖ ──',
-    size: 'xxs',
-    color: palette.accentGoldSoft,
-    align: 'center',
-    margin: content.recipientLine ? 'xs' : 'none',
+    type: 'separator',
+    color: palette.separatorColor,
+    margin: content.recipientLine ? 'sm' : 'none',
   });
 
   const middleGroup: FlexComponent[] = [
     {
       type: 'text',
       text: content.message,
-      size: '11px',
+      size: '10px',
       color: palette.textSecondary,
       align: 'center',
       wrap: true,
-      lineSpacing: '4px',
+      lineSpacing: '3px',
     },
   ];
 
   const sigGroup: FlexComponent[] = [];
   if (content.closingText || content.senderName) {
     sigGroup.push({
-      type: 'text',
-      text: '── ❖ ──',
-      size: 'xxs',
-      color: palette.accentGoldSoft,
-      align: 'center',
+      type: 'separator',
+      color: palette.separatorColor,
+      margin: 'xs',
     });
   }
   if (content.closingText) {
     sigGroup.push({
       type: 'text',
       text: content.closingText,
-      size: '11px',
+      size: '10px',
       color: palette.textMuted,
       align: 'center',
-      margin: 'xs',
+      margin: 'sm',
       wrap: true,
     });
   }
@@ -231,19 +226,20 @@ function buildRoyalIvoryArchSaluteBubble(content: NormalizedCardContent): FlexBu
     sigGroup.push({
       type: 'text',
       text: content.senderName,
-      size: '11px',
+      size: '10px',
       weight: 'bold',
-      color: palette.textPrimary,
+      color: palette.accentGold,
       align: 'center',
       margin: 'xs',
       wrap: true,
+      lineSpacing: '2px',
     });
   }
   if (content.senderTitle) {
     sigGroup.push({
       type: 'text',
       text: content.senderTitle,
-      size: '10px',
+      size: '9px',
       color: palette.textMuted,
       align: 'center',
       margin: 'xs',
@@ -252,15 +248,14 @@ function buildRoyalIvoryArchSaluteBubble(content: NormalizedCardContent): FlexBu
   }
 
   const overlayChildren: FlexComponent[] = [
-    { type: 'box', layout: 'vertical', alignItems: 'center', contents: topGroup },
-    { type: 'box', layout: 'vertical', margin: 'xs', contents: middleGroup },
+    { type: 'box', layout: 'vertical', contents: topGroup },
+    { type: 'box', layout: 'vertical', margin: 'sm', contents: middleGroup },
   ];
   if (sigGroup.length > 0) {
     overlayChildren.push({
       type: 'box',
       layout: 'vertical',
-      alignItems: 'center',
-      margin: 'xs',
+      margin: 'sm',
       contents: sigGroup,
     });
   }
@@ -316,11 +311,11 @@ function buildRoyalIvoryArchSaluteBubble(content: NormalizedCardContent): FlexBu
           layout: 'vertical',
           position: 'absolute',
           offsetTop: '39%',
-          offsetBottom: '14%',
-          offsetStart: '52%',
-          offsetEnd: '8%',
-          paddingAll: '4px',
-          justifyContent: 'space-evenly',
+          offsetBottom: '15%',
+          offsetStart: '53%',
+          offsetEnd: '9%',
+          paddingAll: '2px',
+          justifyContent: 'center',
           contents: overlayChildren,
         },
       ],
