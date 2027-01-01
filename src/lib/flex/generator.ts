@@ -530,7 +530,9 @@ function buildRoyalIvoryArchSaluteBubble(
     }
   }
 
-  // Prominent Regal Burnished-Gold Recipient Banner cleanly positioned ABOVE the scroll plaque (zero overlap!)
+  // Prominent Regal Burnished-Gold Recipient Banner cleanly positioned ABOVE the scroll plaque
+  // Uses explicit `width` + `offsetStart` with `layout: 'vertical'` so LINE iOS/Android Yoga layout
+  // strictly constrains the badge within 48.5%..96.0% and NEVER overflows off the right edge.
   if (content.recipientLine) {
     const recipientVisualLen = measureThaiVisualLength(content.recipientLine);
     const recipientFontSize: `${number}px` = recipientVisualLen > 18 ? '13px' : '15px';
@@ -541,11 +543,11 @@ function buildRoyalIvoryArchSaluteBubble(
 
     bodyLayers.push({
       type: 'box',
-      layout: 'horizontal',
+      layout: 'vertical',
       position: 'absolute',
-      offsetTop: '24.2%',
-      offsetStart: '46.2%',
-      offsetEnd: '3.2%',
+      offsetTop: '24.6%',
+      offsetStart: '48.5%',
+      width: '47.5%',
       backgroundColor: '#8B5A12',
       background: {
         type: 'linearGradient',
@@ -558,20 +560,13 @@ function buildRoyalIvoryArchSaluteBubble(
       borderColor: '#F3D68A',
       borderWidth: '2px',
       cornerRadius: 'xl',
-      paddingTop: '4px',
-      paddingBottom: '4px',
+      paddingTop: '5px',
+      paddingBottom: '5px',
       paddingStart: '8px',
       paddingEnd: '8px',
+      justifyContent: 'center',
       alignItems: 'center',
-      spacing: 'xs',
       contents: [
-        {
-          type: 'text',
-          text: '✦',
-          size: '10px',
-          color: '#FCE8A6',
-          flex: 0,
-        },
         {
           type: 'text',
           text: formattedRecipient,
@@ -580,30 +575,22 @@ function buildRoyalIvoryArchSaluteBubble(
           color: '#FFFDF7',
           align: 'center',
           wrap: true,
-          flex: 1,
-          lineSpacing: '1px',
-        },
-        {
-          type: 'text',
-          text: '✦',
-          size: '10px',
-          color: '#FCE8A6',
-          flex: 0,
+          lineSpacing: '2px',
         },
       ],
     });
   }
 
-  // Spacious expanded v3 scroll plaque interior for larger balanced Thai blessing + full sender name
+  // Spacious expanded v3 scroll plaque interior with explicit width & height for cross-client LINE stability
   bodyLayers.push({
     type: 'box',
     layout: 'vertical',
     position: 'absolute',
     offsetTop: '36.2%',
-    offsetBottom: '8.2%',
-    offsetStart: '49.2%',
-    offsetEnd: '3.6%',
-    paddingAll: '3px',
+    offsetStart: '49.5%',
+    width: '46.5%',
+    height: '55.5%',
+    paddingAll: '4px',
     justifyContent: 'center',
     contents: scrollChildren,
   });
