@@ -69,7 +69,7 @@ export function createDefaultCardData(): GreetingCardData {
     customImageUrl: '',
     showRecipient: true,
     showSender: true,
-    themeId: 'royal-thai-crimson-salute',
+    themeId: 'royal-ivory-arch-salute',
     bubbleSize: 'giga',
     yearFormat: '๒๕๗๐',
     showActionButton: false,

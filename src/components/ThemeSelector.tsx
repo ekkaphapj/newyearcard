@@ -34,12 +34,12 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
         {CARD_THEMES.map((theme) => {
           const isSelected = theme.id === selectedThemeId;
           const isPortrait =
-            theme.id.startsWith('royal-thai-') ||
+            theme.id.startsWith('royal-') ||
             theme.id.startsWith('formal-') ||
             theme.id.startsWith('portrait-') ||
             theme.id.startsWith('seamless-') ||
             theme.id.startsWith('theme-');
-          const badgeLabel = theme.id.startsWith('royal-thai-')
+          const badgeLabel = theme.id.startsWith('royal-')
             ? 'ลายไทยทองคำ'
             : theme.id.startsWith('formal-')
               ? 'ผู้ใหญ่ • เรียบหรู'

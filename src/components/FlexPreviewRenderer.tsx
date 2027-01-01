@@ -180,11 +180,11 @@ function FlexTextNode({
         ...marginStyle,
         ...resolveFlexProps(node.flex),
         fontFamily: isHeading
-          ? "'Noto Serif Thai', 'Prompt', Georgia, serif"
-          : "'Prompt', -apple-system, BlinkMacSystemFont, sans-serif",
+          ? "'Charm', 'Noto Serif Thai', Georgia, serif"
+          : "'Noto Serif Thai', 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif",
         fontSize,
-        fontWeight: node.weight === 'bold' ? 600 : 300,
-        letterSpacing: isHeading ? '0.01em' : '0.005em',
+        fontWeight: node.weight === 'bold' ? 600 : 400,
+        letterSpacing: isHeading ? '0.015em' : '0.005em',
         color: node.color ?? '#111111',
         textAlign: node.align ? alignMap[node.align] : 'left',
         fontStyle: node.style ?? 'normal',

@@ -168,6 +168,168 @@ function buildAltText(content: NormalizedCardContent): string {
 }
 
 /**
+ * Royal Ivory Arch & Garland Theme (Top Thai Cartouche + Officer under Gold Arch Left + Ivory Scroll Plaque Right)
+ */
+function buildRoyalIvoryArchSaluteBubble(content: NormalizedCardContent): FlexBubble {
+  const { palette } = getThemeDefinition('royal-ivory-arch-salute');
+
+  const topGroup: FlexComponent[] = [];
+  if (content.recipientLine) {
+    topGroup.push({
+      type: 'text',
+      text: content.recipientLine,
+      size: '13px',
+      weight: 'bold',
+      color: palette.accentGold,
+      align: 'center',
+      wrap: true,
+    });
+  }
+  topGroup.push({
+    type: 'text',
+    text: '── ❖ ──',
+    size: 'xxs',
+    color: palette.accentGoldSoft,
+    align: 'center',
+    margin: content.recipientLine ? 'xs' : 'none',
+  });
+
+  const middleGroup: FlexComponent[] = [
+    {
+      type: 'text',
+      text: content.message,
+      size: '11px',
+      color: palette.textSecondary,
+      align: 'center',
+      wrap: true,
+      lineSpacing: '4px',
+    },
+  ];
+
+  const sigGroup: FlexComponent[] = [];
+  if (content.closingText || content.senderName) {
+    sigGroup.push({
+      type: 'text',
+      text: '── ❖ ──',
+      size: 'xxs',
+      color: palette.accentGoldSoft,
+      align: 'center',
+    });
+  }
+  if (content.closingText) {
+    sigGroup.push({
+      type: 'text',
+      text: content.closingText,
+      size: '11px',
+      color: palette.textMuted,
+      align: 'center',
+      margin: 'xs',
+      wrap: true,
+    });
+  }
+  if (content.senderName) {
+    sigGroup.push({
+      type: 'text',
+      text: content.senderName,
+      size: '11px',
+      weight: 'bold',
+      color: palette.textPrimary,
+      align: 'center',
+      margin: 'xs',
+      wrap: true,
+    });
+  }
+  if (content.senderTitle) {
+    sigGroup.push({
+      type: 'text',
+      text: content.senderTitle,
+      size: '10px',
+      color: palette.textMuted,
+      align: 'center',
+      margin: 'xs',
+      wrap: true,
+    });
+  }
+
+  const overlayChildren: FlexComponent[] = [
+    { type: 'box', layout: 'vertical', alignItems: 'center', contents: topGroup },
+    { type: 'box', layout: 'vertical', margin: 'xs', contents: middleGroup },
+  ];
+  if (sigGroup.length > 0) {
+    overlayChildren.push({
+      type: 'box',
+      layout: 'vertical',
+      alignItems: 'center',
+      margin: 'xs',
+      contents: sigGroup,
+    });
+  }
+
+  const btn = buildActionButton(content.actionButton, palette.buttonBg);
+  const footer: FlexBox | undefined = btn
+    ? {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: palette.surfaceSecondary,
+        paddingTop: '8px',
+        paddingBottom: '12px',
+        paddingStart: '18px',
+        paddingEnd: '18px',
+        contents: [btn],
+      }
+    : undefined;
+
+  if (!content.imageUrl) {
+    return {
+      type: 'bubble',
+      size: 'giga',
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: palette.surfacePrimary,
+        paddingAll: '22px',
+        contents: overlayChildren,
+      },
+      footer,
+    };
+  }
+
+  return {
+    type: 'bubble',
+    size: 'giga',
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      paddingAll: '0px',
+      backgroundColor: palette.surfacePrimary,
+      contents: [
+        {
+          type: 'image',
+          url: content.imageUrl,
+          size: 'full',
+          aspectRatio: '3:4',
+          aspectMode: 'cover',
+          backgroundColor: palette.surfacePrimary,
+        },
+        {
+          type: 'box',
+          layout: 'vertical',
+          position: 'absolute',
+          offsetTop: '39%',
+          offsetBottom: '14%',
+          offsetStart: '52%',
+          offsetEnd: '8%',
+          paddingAll: '4px',
+          justifyContent: 'space-evenly',
+          contents: overlayChildren,
+        },
+      ],
+    },
+    footer,
+  };
+}
+
+/**
  * Royal Thai Gold Calligraphy Themes (Top 3D Gold Thai Calligraphy + Officer Saluting on Lower-Right + Editable Blessing on Lower-Left)
  */
 function buildRoyalThaiCalligraphySaluteBubble(
@@ -3901,6 +4063,9 @@ export function generateFlexMessage(
 
   let bubble: FlexBubble;
   switch (card.themeId) {
+    case 'royal-ivory-arch-salute':
+      bubble = buildRoyalIvoryArchSaluteBubble(content);
+      break;
     case 'royal-thai-crimson-salute':
       bubble = buildRoyalThaiCalligraphySaluteBubble('royal-thai-crimson-salute', content);
       break;
@@ -3965,7 +4130,7 @@ export function generateFlexMessage(
       bubble = buildModernCelebrationBubble(content);
       break;
     default:
-      bubble = buildRoyalThaiCalligraphySaluteBubble('royal-thai-crimson-salute', content);
+      bubble = buildRoyalIvoryArchSaluteBubble(content);
       break;
   }
 

@@ -51,8 +51,8 @@ describe('Greeting Templates & Defaults', () => {
 describe('LINE Flex Message Generator & Validator', () => {
   const prodOptions = { publicOrigin: 'https://newyear2027.pages.dev' };
 
-  it('generates valid, structurally distinct Flex JSON for all 21 themes including Royal Thai Gold Calligraphy right-salute cards', () => {
-    expect(CARD_THEMES).toHaveLength(21);
+  it('generates valid, structurally distinct Flex JSON for all 22 themes including Royal Ivory Thai Arch & Garland card', () => {
+    expect(CARD_THEMES).toHaveLength(22);
 
     const structuralFingerprints = new Set<string>();
 
@@ -102,8 +102,8 @@ describe('LINE Flex Message Generator & Validator', () => {
       structuralFingerprints.add(fingerprint);
     }
 
-    // All 21 themes must have distinct layouts/structures
-    expect(structuralFingerprints.size).toBe(21);
+    // All 22 themes must have distinct layouts/structures
+    expect(structuralFingerprints.size).toBe(22);
   });
 
   it('handles very long multi-line Thai greeting text safely with wrap: true and valid altText', () => {

@@ -28,6 +28,29 @@ export interface CardThemeDefinition {
 
 export const CARD_THEMES: readonly CardThemeDefinition[] = [
   {
+    id: 'royal-ivory-arch-salute',
+    nameTh: 'ซุ้มลายไทย งาช้าง-มาลัยทอง (วันทยหัตถ์)',
+    nameEn: 'Royal Ivory Thai Arch & Garland',
+    subtitle: 'ป้ายลายไทยทองคำ “สวัสดีปีใหม่ ๒๕๗๐” พวงมาลัยดอกมะลิ ซุ้มทองฝั่งซ้าย และแผ่นจารึกงาช้างฝั่งขวา',
+    layoutStyleLabel: 'ซุ้มทองฝั่งซ้าย + แผ่นจารึกคำอวยพรงาช้างฝั่งขวา',
+    assetPath: '/assets/cards/royal-ivory-arch-salute.jpg',
+    swatchColors: ['#FBF6EA', '#B68934', '#2C2218'],
+    palette: {
+      surfacePrimary: '#FBF6EA',
+      surfaceSecondary: '#F2E7D0',
+      surfaceCard: '#FFFDF8',
+      accentGold: '#8F6420',
+      accentGoldSoft: '#C29843',
+      accentBorder: '#D4B678',
+      textPrimary: '#2A2016',
+      textSecondary: '#3A2E22',
+      textMuted: '#6A5640',
+      buttonBg: '#966A22',
+      separatorColor: '#D8C296',
+      isLight: true,
+    },
+  },
+  {
     id: 'royal-thai-crimson-salute',
     nameTh: 'ลายไทยทองคำ แดงชาด (วันทยหัตถ์ขวา)',
     nameEn: 'Royal Thai Gold Crimson',
