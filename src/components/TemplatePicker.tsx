@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { BookOpen, Check, Search, Shuffle } from 'lucide-react';
 import { GREETING_CATEGORIES, GREETING_TEMPLATES } from '../data/templates';
-import { replaceYearTokens } from '../constants/defaults';
+import { replaceRecipientToken, replaceYearTokens } from '../constants/defaults';
 import type { GreetingCategoryId, GreetingTemplate, YearFormat } from '../types/card';
 
 export interface TemplatePickerProps {
   yearFormat: YearFormat;
+  recipientName: string;
   currentMessage: string;
   onApplyTemplate: (template: GreetingTemplate, applyRecommendations: boolean) => void;
   onRandomTemplate: () => void;
@@ -13,6 +14,7 @@ export interface TemplatePickerProps {
 
 export const TemplatePicker: React.FC<TemplatePickerProps> = ({
   yearFormat,
+  recipientName,
   currentMessage,
   onApplyTemplate,
   onRandomTemplate,
@@ -116,8 +118,9 @@ export const TemplatePicker: React.FC<TemplatePickerProps> = ({
           </p>
         ) : (
           filteredTemplates.map((tpl) => {
-            const renderedBody = replaceYearTokens(tpl.body, yearFormat);
-            const isActive = currentMessage.trim() === renderedBody.trim();
+            const rawBody = replaceYearTokens(tpl.body, yearFormat);
+            const previewBody = replaceRecipientToken(rawBody, recipientName);
+            const isActive = currentMessage.trim() === rawBody.trim();
             const categoryLabel =
               GREETING_CATEGORIES.find((c) => c.id === tpl.category)?.shortLabel ?? '';
 
@@ -152,7 +155,9 @@ export const TemplatePicker: React.FC<TemplatePickerProps> = ({
                   </button>
                 </div>
 
-                <p className="mt-2 text-xs leading-relaxed text-slate-300">{renderedBody}</p>
+                <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-slate-300">
+                  {previewBody}
+                </p>
               </div>
             );
           })

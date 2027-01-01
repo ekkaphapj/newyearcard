@@ -273,7 +273,7 @@ export const CardEditor: React.FC<CardEditorProps> = ({
             className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300/35 bg-amber-400/10 px-3 py-2 text-xs font-medium text-amber-100 transition hover:bg-amber-400/20"
           >
             <BookOpen className="h-3.5 w-3.5" />
-            <span>{showTemplates ? 'ซ่อนคลังคำอวยพร' : 'เลือกจากคลังคำอวยพรสำเร็จรูป (24 แบบ)'}</span>
+            <span>{showTemplates ? 'ซ่อนคลังคำอวยพร' : 'เลือกจากคลังคำอวยพรสำเร็จรูป (25 แบบ)'}</span>
             {showTemplates ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
           </button>
 
@@ -290,6 +290,7 @@ export const CardEditor: React.FC<CardEditorProps> = ({
         {showTemplates && (
           <TemplatePicker
             yearFormat={card.yearFormat}
+            recipientName={card.recipientName}
             currentMessage={card.message}
             onApplyTemplate={onApplyTemplate}
             onRandomTemplate={onRandomTemplate}

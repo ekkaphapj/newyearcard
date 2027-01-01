@@ -1,5 +1,9 @@
 import type { GreetingCardData } from '../../types/card';
-import { formatYearPrefix, formatYearTag } from '../../constants/defaults';
+import {
+  formatYearPrefix,
+  formatYearTag,
+  replaceRecipientToken,
+} from '../../constants/defaults';
 import { getThemeDefinition } from './themes';
 import {
   resolveThemeAssetUrl,
@@ -58,8 +62,9 @@ function normalizeCardContent(
   }
 
   const cardTitle = sanitizeSingleLine(card.cardTitle, 100) || `สวัสดีปีใหม่ ${yearDisplay}`;
+  const rawMessage = replaceRecipientToken(card.message, recipientName);
   const message =
-    sanitizeMultiline(card.message, 1200) ||
+    sanitizeMultiline(rawMessage, 1200) ||
     `ขออำนาจคุณพระศรีรัตนตรัยโปรดดลบันดาลให้ท่านและครอบครัวประสบแต่ความสุขและมีสุขภาพแข็งแรงตลอดปีใหม่ ${yearDisplay}`;
 
   const closingText = sanitizeSingleLine(card.closingText, 120) || null;

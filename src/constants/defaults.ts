@@ -50,10 +50,20 @@ export function formatYearTag(yearFormat: YearFormat): string {
   return yearFormat === '2027' ? 'HAPPY NEW YEAR 2027' : `สวัสดีปีใหม่ ${yearFormat}`;
 }
 
+export const RECIPIENT_PLACEHOLDER = '{{ชื่อผู้รับ}}';
+
 export function replaceYearTokens(text: string, nextYear: YearFormat): string {
   return text
     .replaceAll('{{YEAR}}', nextYear)
     .replace(/๒๕๗๐|2570|2027/g, nextYear);
+}
+
+export function replaceRecipientToken(text: string, recipientName: string): string {
+  const cleanName = recipientName.trim();
+  const replacement = cleanName || 'ท่าน';
+  return text
+    .replaceAll(RECIPIENT_PLACEHOLDER, replacement)
+    .replaceAll('{{RECIPIENT}}', replacement);
 }
 
 export function createDefaultCardData(): GreetingCardData {

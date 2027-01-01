@@ -15,6 +15,14 @@ export const GREETING_CATEGORIES: readonly GreetingCategory[] = [
 export const GREETING_TEMPLATES: readonly GreetingTemplate[] = [
   // 1. ผู้บังคับบัญชาระดับสูง
   {
+    id: 'exec-poem-01',
+    category: 'senior-executive',
+    title: 'กลอนอวยพรปีใหม่ (เปลี่ยนชื่อผู้รับอัตโนมัติ)',
+    recommendedSalutation: 'กราบเรียน',
+    recommendedClosing: 'ด้วยความเคารพอย่างสูง',
+    body: 'เนื่องในวารดิถีขึ้นปีใหม่\nขอพรชัยพระไตรรัตน์บันดาลผล\nให้ {{ชื่อผู้รับ}} และครอบครัวทุก ๆ คน\nสุขกมล สุขกาย ไร้โรคภัย\n\nขอเกียรติยศชื่อเสียงเลื่องปรากฏ\nเจริญยศรุ่งเรืองและผ่องใส\nสมปรารถนาทุกสิ่งที่ตั้งใจ\nประสบชัยในทุกกาลนานเทอญ',
+  },
+  {
     id: 'exec-01',
     category: 'senior-executive',
     title: 'สิริมงคลแด่ผู้บังคับบัญชาและครอบครัว',

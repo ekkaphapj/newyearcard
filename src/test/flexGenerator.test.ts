@@ -223,4 +223,33 @@ describe('LINE Flex Message Generator & Validator', () => {
       expect(JSON.stringify(msg)).toContain(yearFormat);
     }
   });
+
+  it('dynamically replaces {{ชื่อผู้รับ}} with recipientName or defaults to "ท่าน" when empty', () => {
+    const poemTemplate = GREETING_TEMPLATES.find((t) => t.id === 'exec-poem-01');
+    expect(poemTemplate).toBeDefined();
+
+    const withRecipient = generateFlexMessage(
+      {
+        ...createDefaultCardData(),
+        recipientName: 'พี่นนท์',
+        message: poemTemplate!.body,
+      },
+      prodOptions,
+    );
+    expect(validateFlexMessage(withRecipient).valid).toBe(true);
+    expect(JSON.stringify(withRecipient)).toContain('ให้ พี่นนท์ และครอบครัวทุก ๆ คน');
+    expect(JSON.stringify(withRecipient)).not.toContain('{{ชื่อผู้รับ}}');
+
+    const withoutRecipient = generateFlexMessage(
+      {
+        ...createDefaultCardData(),
+        recipientName: '',
+        message: poemTemplate!.body,
+      },
+      prodOptions,
+    );
+    expect(validateFlexMessage(withoutRecipient).valid).toBe(true);
+    expect(JSON.stringify(withoutRecipient)).toContain('ให้ ท่าน และครอบครัวทุก ๆ คน');
+    expect(JSON.stringify(withoutRecipient)).not.toContain('{{ชื่อผู้รับ}}');
+  });
 });
