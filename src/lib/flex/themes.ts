@@ -33,7 +33,7 @@ export const CARD_THEMES: readonly CardThemeDefinition[] = [
     nameEn: 'Royal Thai Gold Crimson',
     subtitle: 'อักษรทองนูน “สวัสดีปีใหม่ ๒๕๗๐” กรอบดอกบัวลายไทย พื้นแดงชาด ภาพวันทยหัตถ์ฝั่งขวา ข้อความฝั่งซ้าย',
     layoutStyleLabel: 'ลายไทยอักษรทองด้านบน + ภาพฝั่งขวา + คำอวยพรฝั่งซ้าย',
-    assetPath: '/assets/cards/royal-thai-crimson-salute.jpg',
+    assetPath: '/assets/cards/royal-thai-crimson-salute-v2.jpg',
     swatchColors: ['#620811', '#F0C860', '#FAF4E8'],
     palette: {
       surfacePrimary: '#52070E',
@@ -56,7 +56,7 @@ export const CARD_THEMES: readonly CardThemeDefinition[] = [
     nameEn: 'Royal Thai Gold Navy',
     subtitle: 'อักษรทองนูน “สวัสดีปีใหม่ ๒๕๗๐” กรอบดอกบัวลายไทย พื้นน้ำเงินเข้ม ภาพวันทยหัตถ์ฝั่งขวา ข้อความฝั่งซ้าย',
     layoutStyleLabel: 'ลายไทยอักษรทองด้านบน + พื้นน้ำเงิน + คำอวยพรฝั่งซ้าย',
-    assetPath: '/assets/cards/royal-thai-navy-salute.jpg',
+    assetPath: '/assets/cards/royal-thai-navy-salute-v2.jpg',
     swatchColors: ['#091630', '#F0C860', '#FAF6EE'],
     palette: {
       surfacePrimary: '#091630',
@@ -79,7 +79,7 @@ export const CARD_THEMES: readonly CardThemeDefinition[] = [
     nameEn: 'Royal Midnight Navy Salute',
     subtitle: 'ชุดเครื่องแบบคอแบะท่าวันทยหัตถ์บนฉากน้ำเงินเข้ม-พลุทอง กรอบทองคู่ เรียบหรูทรงเกียรติ',
     layoutStyleLabel: 'คอแบะวันทยหัตถ์ 3:4 ไร้รอยต่อ + ข้อความทองฝั่งขวา',
-    assetPath: '/assets/cards/formal-navy-salute.jpg',
+    assetPath: '/assets/cards/formal-navy-salute-v2.jpg',
     swatchColors: ['#081329', '#E6C674', '#FAF6EB'],
     palette: {
       surfacePrimary: '#081329',
@@ -125,7 +125,7 @@ export const CARD_THEMES: readonly CardThemeDefinition[] = [
     nameEn: 'Ivory Silk Stationery Salute',
     subtitle: 'โทนสว่างผ้าไหมสีงาช้างประดับใบลอเรลทอง อ่อนโยน ประณีต อ่านสบายตาสำหรับผู้ใหญ่',
     layoutStyleLabel: 'ผ้าไหมงาช้าง 3:4 ไร้รอยต่อ + ข้อความสีเข้มฝั่งขวา',
-    assetPath: '/assets/cards/formal-ivory-salute.jpg',
+    assetPath: '/assets/cards/formal-ivory-salute-v2.jpg',
     swatchColors: ['#FAF6EE', '#B48B3E', '#2B241C'],
     palette: {
       surfacePrimary: '#FAF6EE',

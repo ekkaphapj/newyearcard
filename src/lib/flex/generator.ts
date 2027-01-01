@@ -209,11 +209,11 @@ function buildRoyalThaiCalligraphySaluteBubble(
     {
       type: 'text',
       text: content.message,
-      size: 'xs',
+      size: '12px',
       color: palette.textSecondary,
       align: 'center',
       wrap: true,
-      lineSpacing: '6px',
+      lineSpacing: '4px',
     },
   ];
 
@@ -231,7 +231,7 @@ function buildRoyalThaiCalligraphySaluteBubble(
     sigGroup.push({
       type: 'text',
       text: content.closingText,
-      size: 'xxs',
+      size: '11px',
       color: palette.textMuted,
       align: 'center',
       margin: 'xs',
@@ -242,7 +242,7 @@ function buildRoyalThaiCalligraphySaluteBubble(
     sigGroup.push({
       type: 'text',
       text: content.senderName,
-      size: 'xs',
+      size: '12px',
       weight: 'bold',
       color: palette.textPrimary,
       align: 'center',
@@ -254,7 +254,7 @@ function buildRoyalThaiCalligraphySaluteBubble(
     sigGroup.push({
       type: 'text',
       text: content.senderTitle,
-      size: 'xxs',
+      size: '10px',
       color: palette.textMuted,
       align: 'center',
       margin: 'xs',
@@ -264,14 +264,14 @@ function buildRoyalThaiCalligraphySaluteBubble(
 
   const overlayChildren: FlexComponent[] = [
     { type: 'box', layout: 'vertical', alignItems: 'center', contents: topGroup },
-    { type: 'box', layout: 'vertical', margin: 'sm', contents: middleGroup },
+    { type: 'box', layout: 'vertical', margin: 'xs', contents: middleGroup },
   ];
   if (sigGroup.length > 0) {
     overlayChildren.push({
       type: 'box',
       layout: 'vertical',
       alignItems: 'center',
-      margin: 'sm',
+      margin: 'xs',
       contents: sigGroup,
     });
   }
@@ -326,12 +326,12 @@ function buildRoyalThaiCalligraphySaluteBubble(
           type: 'box',
           layout: 'vertical',
           position: 'absolute',
-          offsetTop: '34%',
-          offsetBottom: '8%',
+          offsetTop: '32%',
+          offsetBottom: '4%',
           offsetStart: '5%',
-          offsetEnd: '51%',
+          offsetEnd: '44%',
           paddingAll: '4px',
-          justifyContent: 'space-between',
+          justifyContent: 'space-evenly',
           contents: overlayChildren,
         },
       ],
@@ -389,24 +389,24 @@ function buildFormalNavySaluteBubble(content: NormalizedCardContent): FlexBubble
   middleGroup.push({
     type: 'text',
     text: content.message,
-    size: 'xs',
+    size: '12px',
     color: palette.textSecondary,
     wrap: true,
-    lineSpacing: '7px',
+    lineSpacing: '4px',
     margin: content.recipientLine ? 'xs' : 'none',
   });
 
   const sigGroup: FlexComponent[] = [];
   if (content.closingText || content.senderName) {
-    sigGroup.push({ type: 'separator', color: palette.separatorColor, margin: 'sm' });
+    sigGroup.push({ type: 'separator', color: palette.separatorColor, margin: 'xs' });
   }
   if (content.closingText) {
     sigGroup.push({
       type: 'text',
       text: content.closingText,
-      size: 'xxs',
+      size: '11px',
       color: palette.textMuted,
-      margin: 'sm',
+      margin: 'xs',
       wrap: true,
     });
   }
@@ -414,10 +414,10 @@ function buildFormalNavySaluteBubble(content: NormalizedCardContent): FlexBubble
     sigGroup.push({
       type: 'text',
       text: content.senderName,
-      size: 'xs',
+      size: '12px',
       weight: 'bold',
       color: palette.accentGold,
-      margin: content.closingText ? 'xs' : 'sm',
+      margin: 'xs',
       wrap: true,
     });
   }
@@ -425,7 +425,7 @@ function buildFormalNavySaluteBubble(content: NormalizedCardContent): FlexBubble
     sigGroup.push({
       type: 'text',
       text: content.senderTitle,
-      size: 'xxs',
+      size: '10px',
       color: palette.textMuted,
       margin: 'xs',
       wrap: true,
@@ -434,10 +434,10 @@ function buildFormalNavySaluteBubble(content: NormalizedCardContent): FlexBubble
 
   const overlayChildren: FlexComponent[] = [
     { type: 'box', layout: 'vertical', contents: topGroup },
-    { type: 'box', layout: 'vertical', margin: 'md', contents: middleGroup },
+    { type: 'box', layout: 'vertical', margin: 'xs', contents: middleGroup },
   ];
   if (sigGroup.length > 0) {
-    overlayChildren.push({ type: 'box', layout: 'vertical', margin: 'md', contents: sigGroup });
+    overlayChildren.push({ type: 'box', layout: 'vertical', margin: 'xs', contents: sigGroup });
   }
 
   const btn = buildActionButton(content.actionButton, palette.buttonBg);
@@ -490,12 +490,12 @@ function buildFormalNavySaluteBubble(content: NormalizedCardContent): FlexBubble
           type: 'box',
           layout: 'vertical',
           position: 'absolute',
-          offsetTop: '6%',
-          offsetBottom: '6%',
-          offsetStart: '50%',
-          offsetEnd: '6%',
+          offsetTop: '5%',
+          offsetBottom: '5%',
+          offsetStart: '48%',
+          offsetEnd: '5%',
           paddingAll: '6px',
-          justifyContent: 'space-between',
+          justifyContent: 'space-evenly',
           contents: overlayChildren,
         },
       ],
@@ -553,24 +553,24 @@ function buildFormalCrimsonStandingBubble(content: NormalizedCardContent): FlexB
   middleGroup.push({
     type: 'text',
     text: content.message,
-    size: 'xs',
+    size: '12px',
     color: palette.textSecondary,
     wrap: true,
-    lineSpacing: '7px',
+    lineSpacing: '4px',
     margin: content.recipientLine ? 'xs' : 'none',
   });
 
   const sigGroup: FlexComponent[] = [];
   if (content.closingText || content.senderName) {
-    sigGroup.push({ type: 'separator', color: palette.separatorColor, margin: 'sm' });
+    sigGroup.push({ type: 'separator', color: palette.separatorColor, margin: 'xs' });
   }
   if (content.closingText) {
     sigGroup.push({
       type: 'text',
       text: content.closingText,
-      size: 'xxs',
+      size: '11px',
       color: palette.textMuted,
-      margin: 'sm',
+      margin: 'xs',
       wrap: true,
     });
   }
@@ -578,10 +578,10 @@ function buildFormalCrimsonStandingBubble(content: NormalizedCardContent): FlexB
     sigGroup.push({
       type: 'text',
       text: content.senderName,
-      size: 'xs',
+      size: '12px',
       weight: 'bold',
       color: palette.accentGold,
-      margin: content.closingText ? 'xs' : 'sm',
+      margin: 'xs',
       wrap: true,
     });
   }
@@ -589,7 +589,7 @@ function buildFormalCrimsonStandingBubble(content: NormalizedCardContent): FlexB
     sigGroup.push({
       type: 'text',
       text: content.senderTitle,
-      size: 'xxs',
+      size: '10px',
       color: palette.textMuted,
       margin: 'xs',
       wrap: true,
@@ -598,10 +598,10 @@ function buildFormalCrimsonStandingBubble(content: NormalizedCardContent): FlexB
 
   const overlayChildren: FlexComponent[] = [
     { type: 'box', layout: 'vertical', contents: topGroup },
-    { type: 'box', layout: 'vertical', margin: 'md', contents: middleGroup },
+    { type: 'box', layout: 'vertical', margin: 'xs', contents: middleGroup },
   ];
   if (sigGroup.length > 0) {
-    overlayChildren.push({ type: 'box', layout: 'vertical', margin: 'md', contents: sigGroup });
+    overlayChildren.push({ type: 'box', layout: 'vertical', margin: 'xs', contents: sigGroup });
   }
 
   const btn = buildActionButton(content.actionButton, palette.buttonBg);
@@ -654,12 +654,12 @@ function buildFormalCrimsonStandingBubble(content: NormalizedCardContent): FlexB
           type: 'box',
           layout: 'vertical',
           position: 'absolute',
-          offsetTop: '6%',
-          offsetBottom: '6%',
-          offsetStart: '49%',
+          offsetTop: '5%',
+          offsetBottom: '5%',
+          offsetStart: '48%',
           offsetEnd: '5%',
           paddingAll: '6px',
-          justifyContent: 'space-between',
+          justifyContent: 'space-evenly',
           contents: overlayChildren,
         },
       ],
@@ -818,12 +818,12 @@ function buildFormalIvorySaluteBubble(content: NormalizedCardContent): FlexBubbl
           type: 'box',
           layout: 'vertical',
           position: 'absolute',
-          offsetTop: '8%',
-          offsetBottom: '8%',
-          offsetStart: '50%',
+          offsetTop: '6%',
+          offsetBottom: '6%',
+          offsetStart: '48%',
           offsetEnd: '5%',
           paddingAll: '6px',
-          justifyContent: 'space-between',
+          justifyContent: 'space-evenly',
           contents: overlayChildren,
         },
       ],
